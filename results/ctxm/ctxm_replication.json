@@ -1,0 +1,19 @@
+{
+  "reference": "CTX-M-14 (blaCTX-M-14, 291 aa precursor)",
+  "n_alleles": 75,
+  "n_clinical_subs": 64,
+  "n_clinical_pos": 53,
+  "n_universe": 5529,
+  "conservatism": {
+    "blosum_clin": -0.171875,
+    "blosum_other": -1.3599268069533395,
+    "p": 2.5786496314800024e-11
+  },
+  "accessibility": {
+    "frac_clin": 0.953125,
+    "frac_all": 0.3100018086453247,
+    "or": 46.89090542448074,
+    "p": 6.427516323882144e-28
+  },
+  "note": "Positional-tolerance and constraint-gradient tests are not possible: the only CTX-M scans cover 17 active-site positions."
+}

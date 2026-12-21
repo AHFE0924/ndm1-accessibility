@@ -1,0 +1,101 @@
+variant,first_year,evidence
+NDM-1,2009,GenBank CAZ39946.1 JOURNAL reference year 2009; PMID 19770275 (Antimicrob Agents Chemother 2009)
+NDM-2,2011,GenBank AEA41876.1 JOURNAL reference year 2011; PMID 21427107 (J Antimicrob Chemother 2011)
+NDM-3,2013,GenBank AFK80349.1 JOURNAL reference year 2013; PMID 23330550 (Microb Drug Resist 2013)
+NDM-4,2012,GenBank AFB82585.1 JOURNAL reference year 2012; PMID 22252797 (Antimicrob Agents Chemother 2012)
+NDM-5,2011,GenBank AEN03071.1 JOURNAL reference year 2011; PMID 21930874 (Antimicrob Agents Chemother 2011)
+NDM-6,2012,PMID 22526013 (Int J Antimicrob Agents 2012)
+NDM-7,2013,PMID 23557929 (J Antimicrob Chemother 2013)
+NDM-8,2013,GenBank BAM84089.1 JOURNAL reference year 2013; PMID 23459485 (Antimicrob Agents Chemother 2013)
+NDM-9,2014,GenBank AGU91756.1 JOURNAL reference year 2014; PMID 24913967 (Int J Antimicrob Agents 2014)
+NDM-10,2016,PMID 26776144 (Indian J Med Microbiol 2016)
+NDM-11,2018,PMID 29656053 (J Glob Antimicrob Resist 2018)
+NDM-12,2014,GenBank BAO79439.1 JOURNAL reference year 2014; PMID 25092693 (Antimicrob Agents Chemother 2014)
+NDM-13,2015,GenBank BAQ02518.1 JOURNAL reference year 2015; PMID 26169399 (Antimicrob Agents Chemother 2015)
+NDM-14,2015,GenBank AJP18054.1 JOURNAL reference year 2015; PMID 25645836 (Antimicrob Agents Chemother 2015)
+NDM-15,2015,"EARLIEST DEPOSIT ONLY - GenBank AKF43458.1 direct submission 2015 (deposit date, not publication)"
+NDM-16a,2015,"EARLIEST DEPOSIT ONLY - GenBank AKZ20823.1 direct submission 2015 (deposit date, not publication)"
+NDM-16b,2020,"EARLIEST DEPOSIT ONLY - GenBank BCO01847.1 direct submission 2020 (deposit date, not publication)"
+NDM-17,2017,GenBank AOT73359.1 JOURNAL reference year 2017; PMID 28242668 (Antimicrob Agents Chemother 2017)
+NDM-18,2017,"EARLIEST DEPOSIT ONLY - GenBank APZ75411.1 direct submission 2017 (deposit date, not publication)"
+NDM-19,2019,PMID 31285120 (Diagn Microbiol Infect Dis 2019)
+NDM-20,2018,GenBank AQY45923.1 JOURNAL reference year 2018; PMID 29515538 (Front Microbiol 2018)
+NDM-21,2018,PMID 29912337 (J Antimicrob Chemother 2018)
+NDM-22,2018,"EARLIEST DEPOSIT ONLY - GenBank AWI33311.1 direct submission 2018 (deposit date, not publication)"
+NDM-23,2018,"EARLIEST DEPOSIT ONLY - GenBank AWU66462.1 direct submission 2018 (deposit date, not publication)"
+NDM-24,2018,"EARLIEST DEPOSIT ONLY - GenBank AWU66463.1 direct submission 2018 (deposit date, not publication)"
+NDM-25,2018,"EARLIEST DEPOSIT ONLY - GenBank AYF56302.1 direct submission 2018 (deposit date, not publication)"
+NDM-26,2018,"EARLIEST DEPOSIT ONLY - GenBank AYN72942.1 direct submission 2018 (deposit date, not publication)"
+NDM-27,2018,"EARLIEST DEPOSIT ONLY - GenBank AYP70146.1 direct submission 2018 (deposit date, not publication)"
+NDM-28,2019,"EARLIEST DEPOSIT ONLY - GenBank QAT97614.1 direct submission 2019 (deposit date, not publication)"
+NDM-29,2021,GenBank QFZ95817.1 JOURNAL reference year 2021; PMID 34207702 (Antibiotics (Basel) 2021); PMID 34659178 (Front Microbiol 2021)
+NDM-30,2024,PMID 38047644 (Antimicrob Agents Chemother 2024)
+NDM-31,2020,"EARLIEST DEPOSIT ONLY - GenBank QPK66975.1 direct submission 2020 (deposit date, not publication)"
+NDM-32,,no PubMed reference and no dated GenBank record available
+NDM-33,2021,PMID 34643418 (mSphere 2021)
+NDM-34,2021,"EARLIEST DEPOSIT ONLY - GenBank QVU28093.1 direct submission 2021 (deposit date, not publication)"
+NDM-35,2021,"EARLIEST DEPOSIT ONLY - GenBank QVU28098.1 direct submission 2021 (deposit date, not publication)"
+NDM-36,2023,PMID 36810726 (Eur J Clin Microbiol Infect Dis 2023)
+NDM-37,2023,PMID 36810726 (Eur J Clin Microbiol Infect Dis 2023)
+NDM-38,2021,"EARLIEST DEPOSIT ONLY - GenBank QWO25674.1 direct submission 2021 (deposit date, not publication)"
+NDM-39,2021,"EARLIEST DEPOSIT ONLY - GenBank QYZ89892.1 direct submission 2021 (deposit date, not publication)"
+NDM-40,2021,"EARLIEST DEPOSIT ONLY - GenBank QYZ89893.1 direct submission 2021 (deposit date, not publication)"
+NDM-41,2021,"EARLIEST DEPOSIT ONLY - GenBank UAX43328.1 direct submission 2021 (deposit date, not publication)"
+NDM-42,2022,PMID 36247096 (IJID Reg 2022)
+NDM-43,2022,"EARLIEST DEPOSIT ONLY - GenBank UTQ48691.1 direct submission 2022 (deposit date, not publication)"
+NDM-44,2022,"EARLIEST DEPOSIT ONLY - GenBank UVJ50740.1 direct submission 2022 (deposit date, not publication)"
+NDM-45,2022,"EARLIEST DEPOSIT ONLY - GenBank UZC76856.1 direct submission 2022 (deposit date, not publication)"
+NDM-46,2022,"EARLIEST DEPOSIT ONLY - GenBank UZC76857.1 direct submission 2022 (deposit date, not publication)"
+NDM-47,2022,"EARLIEST DEPOSIT ONLY - GenBank UZC76858.1 direct submission 2022 (deposit date, not publication)"
+NDM-48,2022,"EARLIEST DEPOSIT ONLY - GenBank UZC76860.1 direct submission 2022 (deposit date, not publication)"
+NDM-49,2022,"EARLIEST DEPOSIT ONLY - GenBank WAS27907.1 direct submission 2022 (deposit date, not publication)"
+NDM-50,2022,"EARLIEST DEPOSIT ONLY - GenBank EPK0202157.1 direct submission 2022 (deposit date, not publication)"
+NDM-51,2023,"EARLIEST DEPOSIT ONLY - GenBank WEG43790.1 direct submission 2023 (deposit date, not publication)"
+NDM-52,2023,"EARLIEST DEPOSIT ONLY - GenBank WEM34775.1 direct submission 2023 (deposit date, not publication)"
+NDM-53,2023,"EARLIEST DEPOSIT ONLY - GenBank WEG44271.1 direct submission 2023 (deposit date, not publication)"
+NDM-54,2023,"EARLIEST DEPOSIT ONLY - GenBank WEG44272.1 direct submission 2023 (deposit date, not publication)"
+NDM-55,2023,"EARLIEST DEPOSIT ONLY - GenBank WEY36504.1 direct submission 2023 (deposit date, not publication)"
+NDM-56,2023,"EARLIEST DEPOSIT ONLY - GenBank WGO19549.1 direct submission 2023 (deposit date, not publication)"
+NDM-57,2023,"EARLIEST DEPOSIT ONLY - GenBank WGO19550.1 direct submission 2023 (deposit date, not publication)"
+NDM-58,2025,PMID 40228751 (Microb Pathog 2025)
+NDM-59,2023,"EARLIEST DEPOSIT ONLY - GenBank WIU89415.1 direct submission 2023 (deposit date, not publication)"
+NDM-60,2024,PMID 39766548 (Antibiotics (Basel) 2024)
+NDM-61,2018,GenBank HDV0005713.1 JOURNAL reference year 2018
+NDM-62,,no PubMed reference and no dated GenBank record available
+NDM-63,2026,PMID 41460102 (Antimicrob Agents Chemother 2026)
+NDM-64,2024,"EARLIEST DEPOSIT ONLY - GenBank WVS53334.1 direct submission 2024 (deposit date, not publication)"
+NDM-65,2024,"EARLIEST DEPOSIT ONLY - GenBank WVW91587.1 direct submission 2024 (deposit date, not publication)"
+NDM-66,2024,"EARLIEST DEPOSIT ONLY - GenBank WXB24425.1 direct submission 2024 (deposit date, not publication)"
+NDM-67,2024,"EARLIEST DEPOSIT ONLY - GenBank WXH45424.1 direct submission 2024 (deposit date, not publication)"
+NDM-68,2024,"EARLIEST DEPOSIT ONLY - GenBank WXH45425.1 direct submission 2024 (deposit date, not publication)"
+NDM-69,2024,"EARLIEST DEPOSIT ONLY - GenBank BFJ38853.1 direct submission 2024 (deposit date, not publication)"
+NDM-70,2024,"EARLIEST DEPOSIT ONLY - GenBank XBS36002.1 direct submission 2024 (deposit date, not publication)"
+NDM-71,2024,"EARLIEST DEPOSIT ONLY - GenBank XFH17879.1 direct submission 2024 (deposit date, not publication)"
+NDM-72,2024,"EARLIEST DEPOSIT ONLY - GenBank XFH17881.1 direct submission 2024 (deposit date, not publication)"
+NDM-73,2024,"EARLIEST DEPOSIT ONLY - GenBank XHO32899.1 direct submission 2024 (deposit date, not publication)"
+NDM-74,2024,"EARLIEST DEPOSIT ONLY - GenBank XHO32900.1 direct submission 2024 (deposit date, not publication)"
+NDM-75,2024,"EARLIEST DEPOSIT ONLY - GenBank XJP49379.1 direct submission 2024 (deposit date, not publication)"
+NDM-76,2024,"EARLIEST DEPOSIT ONLY - GenBank XJP49380.1 direct submission 2024 (deposit date, not publication)"
+NDM-77,2024,"EARLIEST DEPOSIT ONLY - GenBank XJP49381.1 direct submission 2024 (deposit date, not publication)"
+NDM-78,2024,"EARLIEST DEPOSIT ONLY - GenBank XJP49382.1 direct submission 2024 (deposit date, not publication)"
+NDM-79,2024,"EARLIEST DEPOSIT ONLY - GenBank XLM53465.1 direct submission 2024 (deposit date, not publication)"
+NDM-80,2025,"EARLIEST DEPOSIT ONLY - GenBank XQU46182.1 direct submission 2025 (deposit date, not publication)"
+NDM-81,2025,"EARLIEST DEPOSIT ONLY - GenBank XLZ96866.1 direct submission 2025 (deposit date, not publication)"
+NDM-82,2025,"EARLIEST DEPOSIT ONLY - GenBank BFY84773.1 direct submission 2025 (deposit date, not publication)"
+NDM-83,2025,"EARLIEST DEPOSIT ONLY - GenBank XOU30558.1 direct submission 2025 (deposit date, not publication)"
+NDM-84,2025,"EARLIEST DEPOSIT ONLY - GenBank XPD12779.1 direct submission 2025 (deposit date, not publication)"
+NDM-85,2025,"EARLIEST DEPOSIT ONLY - GenBank XRI57706.1 direct submission 2025 (deposit date, not publication)"
+NDM-86,2025,"EARLIEST DEPOSIT ONLY - GenBank XRP76290.1 direct submission 2025 (deposit date, not publication)"
+NDM-87,2025,"EARLIEST DEPOSIT ONLY - GenBank XSG67055.1 direct submission 2025 (deposit date, not publication)"
+NDM-88,2024,"EARLIEST DEPOSIT ONLY - GenBank MFL1403558.1 direct submission 2024 (deposit date, not publication)"
+NDM-89,2025,"EARLIEST DEPOSIT ONLY - GenBank XUZ45621.1 direct submission 2025 (deposit date, not publication)"
+NDM-90,2025,"EARLIEST DEPOSIT ONLY - GenBank XUZ93898.1 direct submission 2025 (deposit date, not publication)"
+NDM-91,2025,"EARLIEST DEPOSIT ONLY - GenBank XUZ93899.1 direct submission 2025 (deposit date, not publication)"
+NDM-92,2025,"EARLIEST DEPOSIT ONLY - GenBank YAA50955.1 direct submission 2025 (deposit date, not publication)"
+NDM-93,2025,"EARLIEST DEPOSIT ONLY - GenBank BHE83888.1 direct submission 2025 (deposit date, not publication)"
+NDM-94,2025,"EARLIEST DEPOSIT ONLY - GenBank YBW81155.1 direct submission 2025 (deposit date, not publication)"
+NDM-95,2025,"EARLIEST DEPOSIT ONLY - GenBank YCG64162.1 direct submission 2025 (deposit date, not publication)"
+NDM-96,2025,"EARLIEST DEPOSIT ONLY - GenBank YCK18174.1 direct submission 2025 (deposit date, not publication)"
+NDM-97,2026,"EARLIEST DEPOSIT ONLY - GenBank YDL25823.1 direct submission 2026 (deposit date, not publication)"
+NDM-98,2026,"EARLIEST DEPOSIT ONLY - GenBank MIB0596491.1 direct submission 2026 (deposit date, not publication)"
+NDM-99,2026,"EARLIEST DEPOSIT ONLY - GenBank YFY70343.1 direct submission 2026 (deposit date, not publication)"

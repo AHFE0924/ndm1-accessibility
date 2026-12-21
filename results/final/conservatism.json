@@ -1,0 +1,36 @@
+{
+  "blosum62": {
+    "clinical": -0.21348314606741572,
+    "other": -1.4097334410339257,
+    "p": 5.319826982727236e-13
+  },
+  "d_hydropathy": {
+    "clinical": -2.6280898876404493,
+    "other": -3.5033723747980616,
+    "p": 0.0002800485045844862
+  },
+  "d_volume": {
+    "clinical": -30.28202247191011,
+    "other": -49.251474151857835,
+    "p": 1.0390341849225612e-07
+  },
+  "intolerant positions (bottom half)": {
+    "n_clinical": 32,
+    "blosum_clinical": 0.21875,
+    "blosum_other": -1.4486094316807738,
+    "p": 6.056503655686655e-08,
+    "median_fitness_pctile": 58.85736956952986
+  },
+  "tolerant positions (top half)": {
+    "n_clinical": 57,
+    "blosum_clinical": -0.45614035087719296,
+    "blosum_other": -1.3707001214083367,
+    "p": 1.3713845320012563e-06,
+    "median_fitness_pctile": 81.57111684189645
+  },
+  "constraint_vs_conservatism": {
+    "rho": -0.2736495007754625,
+    "p": 0.009463489293582686,
+    "n": 89
+  }
+}

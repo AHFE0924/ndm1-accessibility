@@ -1,0 +1,15 @@
+{
+  "n_1nt": 1621,
+  "n_total": 5130,
+  "clinical_1nt": 11,
+  "fit_threshold": -0.123094239092352,
+  "odds_ratio": 3.1363636363636362,
+  "fisher_p": 0.08294596494223844,
+  "enrichment": 1.958010599266205,
+  "n_total_measured": 5041,
+  "pool_1nt": 1601,
+  "pool_fit_accessible": 446,
+  "clin_all": 11,
+  "clin_1nt": 11,
+  "clin_fit_accessible": 6
+}

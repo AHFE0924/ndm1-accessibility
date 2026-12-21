@@ -1,0 +1,11 @@
+{
+  "auc_real": 0.9940400170285228,
+  "auc_fake_mean": 1.0,
+  "auc_fake_sd": 0.0,
+  "n_fake_draws": 20,
+  "auc_esm_var_only": 0.9991485738612175,
+  "auc_propagated": 0.9987228607918264,
+  "auc_biophysics": 0.5796083439761601,
+  "var_ratio_known_vs_other": 23.71322686256465,
+  "n_clinical_positions": 9
+}

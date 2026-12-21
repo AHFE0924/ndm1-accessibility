@@ -1,0 +1,156 @@
+{
+  "single": {
+    "measured fitness": 0.03988524612261003,
+    "codon distance": 0.05355721062344693,
+    "BLOSUM62": 0.040975472143801046,
+    "ESM-2 650M": 0.043323453652326614
+  },
+  "deployable": {
+    "logistic": {
+      "average_precision": 0.10383491650058731,
+      "roc_auc": 0.8759677728755035,
+      "baseline_rate": 0.015950920245398775,
+      "recall@50": 0.12307692307692308,
+      "recall@100": 0.16923076923076924,
+      "recall@250": 0.38461538461538464,
+      "precision@50": 0.16,
+      "precision@100": 0.11,
+      "precision@250": 0.1
+    },
+    "gbm": {
+      "average_precision": 0.09602341454768648,
+      "roc_auc": 0.8327066948014579,
+      "baseline_rate": 0.015950920245398775,
+      "recall@50": 0.1076923076923077,
+      "recall@100": 0.2153846153846154,
+      "recall@250": 0.4461538461538462,
+      "precision@50": 0.14,
+      "precision@100": 0.14,
+      "precision@250": 0.116
+    },
+    "n": 4075,
+    "n_positive": 65,
+    "features": [
+      "esm2_t33_650M/masked",
+      "esm2_t33_650M/wtmarg",
+      "msa/chen_cde(published)",
+      "msa/chen_dca",
+      "baseline/neg_wcn",
+      "baseline/rsa",
+      "baseline/dist_zn",
+      "struct/mpnn-v_48_020_conditional",
+      "blosum62",
+      "d_hydropathy",
+      "d_volume",
+      "d_charge",
+      "min_nt",
+      "pos_burial",
+      "pos_esm_mean"
+    ]
+  },
+  "oracle": {
+    "logistic": {
+      "average_precision": 0.1133228381486935,
+      "roc_auc": 0.877498561289085,
+      "baseline_rate": 0.015950920245398775,
+      "recall@50": 0.12307692307692308,
+      "recall@100": 0.18461538461538463,
+      "recall@250": 0.38461538461538464,
+      "precision@50": 0.16,
+      "precision@100": 0.12,
+      "precision@250": 0.1
+    },
+    "gbm": {
+      "average_precision": 0.15051656236584923,
+      "roc_auc": 0.8346671782083253,
+      "baseline_rate": 0.015950920245398775,
+      "recall@50": 0.15384615384615385,
+      "recall@100": 0.2153846153846154,
+      "recall@250": 0.36923076923076925,
+      "precision@50": 0.2,
+      "precision@100": 0.14,
+      "precision@250": 0.096
+    },
+    "n": 4075,
+    "n_positive": 65,
+    "features": [
+      "esm2_t33_650M/masked",
+      "esm2_t33_650M/wtmarg",
+      "msa/chen_cde(published)",
+      "msa/chen_dca",
+      "baseline/neg_wcn",
+      "baseline/rsa",
+      "baseline/dist_zn",
+      "struct/mpnn-v_48_020_conditional",
+      "blosum62",
+      "d_hydropathy",
+      "d_volume",
+      "d_charge",
+      "min_nt",
+      "pos_burial",
+      "pos_esm_mean",
+      "0.25_MEM_score",
+      "256.0_AMP_score",
+      "16.0_CTX_score"
+    ]
+  },
+  "no-accessibility": {
+    "logistic": {
+      "average_precision": 0.07121413094256379,
+      "roc_auc": 0.7703395357759448,
+      "baseline_rate": 0.015950920245398775,
+      "recall@50": 0.1076923076923077,
+      "recall@100": 0.16923076923076924,
+      "recall@250": 0.2923076923076923,
+      "precision@50": 0.14,
+      "precision@100": 0.11,
+      "precision@250": 0.076
+    },
+    "gbm": {
+      "average_precision": 0.05977135107239387,
+      "roc_auc": 0.7419796662190677,
+      "baseline_rate": 0.015950920245398775,
+      "recall@50": 0.09230769230769231,
+      "recall@100": 0.13846153846153847,
+      "recall@250": 0.24615384615384617,
+      "precision@50": 0.12,
+      "precision@100": 0.09,
+      "precision@250": 0.064
+    },
+    "n": 4075,
+    "n_positive": 65,
+    "features": [
+      "esm2_t33_650M/masked",
+      "esm2_t33_650M/wtmarg",
+      "msa/chen_cde(published)",
+      "msa/chen_dca",
+      "baseline/neg_wcn",
+      "baseline/rsa",
+      "baseline/dist_zn",
+      "struct/mpnn-v_48_020_conditional",
+      "blosum62",
+      "d_hydropathy",
+      "d_volume",
+      "d_charge",
+      "pos_burial",
+      "pos_esm_mean"
+    ]
+  },
+  "importance": {
+    "min_nt": 0.2738575130031411,
+    "d_volume": 0.02306887184625936,
+    "msa/chen_dca": 0.009252764014226297,
+    "esm2_t33_650M/masked": 0.008307841396022031,
+    "struct/mpnn-v_48_020_conditional": 0.00400284322619994,
+    "baseline/dist_zn": 0.002120685753013052,
+    "pos_esm_mean": 0.001967693876999771,
+    "msa/chen_cde(published)": 0.0003292860985167484,
+    "d_hydropathy": 0.00014224691024512792,
+    "baseline/neg_wcn": 8.65428104231819e-05,
+    "blosum62": 2.7755575615628914e-17,
+    "pos_burial": 0.0,
+    "d_charge": -5.551115123125783e-17,
+    "esm2_t33_650M/wtmarg": -8.326672684688674e-17,
+    "baseline/rsa": -1.1102230246251565e-16
+  }
+}

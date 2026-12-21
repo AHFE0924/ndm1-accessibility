@@ -1,0 +1,35 @@
+{
+  "n_variants": 96,
+  "n_clin_subs": 90,
+  "n_clin_pos": 68,
+  "auc_tolerance_pos": 0.6193942923704135,
+  "auc_ci": [
+    0.5420835678210679,
+    0.6919742800705239
+  ],
+  "mw_p_pos": 0.0032435887846663145,
+  "auc_fitness_sub": 0.7179394093409086,
+  "mw_p_sub": 1.683958542229943e-12,
+  "median_pctile": 74.07260464193612,
+  "funnel": [
+    {
+      "stage": "all measured",
+      "pool": 5041,
+      "clinical": 89
+    },
+    {
+      "stage": "1-nt accessible",
+      "pool": 1601,
+      "clinical": 87
+    },
+    {
+      "stage": "1-nt accessible AND fit",
+      "pool": 446,
+      "clinical": 42
+    }
+  ],
+  "fisher_or": 2.5643564356435644,
+  "fisher_p": 3.6395457443808804e-05,
+  "frac_1nt_clinical": 0.9775280898876404,
+  "frac_1nt_all": 0.31759571513588575
+}

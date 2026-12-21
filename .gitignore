@@ -1,0 +1,37 @@
+# Third-party raw data: ~208 MB, not ours to redistribute.
+# Every script that fetches it is in src/ -- see README.
+data/raw/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Notebooks and editors
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+
+# Logs from long-running jobs
+logs_*.txt
+nohup.out
+
+# Manuscript and correspondence: not part of the code release.
+MANUSCRIPT.md
+REPORT.md
+COVER_LETTER.md
+PREPRINT_CORRECTION.md
+
+# Cached full texts of third-party copyrighted articles. Never commit these.
+*_paper.json
+
+# Unrelated work that happens to share this working folder.
+ai-safety-bill-*.md
+addendum-*.md
+submission-evaluation-standards.md
+
+# Run logs
+*.log

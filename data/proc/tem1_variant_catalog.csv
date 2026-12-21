@@ -1,0 +1,290 @@
+# Clinically observed TEM beta-lactamase alleles and their substitutions.
+# mutations     = ABLER (Ambler) class A numbering - same convention as tem1_fitness.csv `pos`.
+# mutations_seq = sequential numbering of the 286-aa TEM-1 precursor (UniProt P62593).
+#                 ambler = seq+2 (1-236), +3 (237-249), +4 (250-286); ABL 239/253 absent in TEM.
+# Substitutions derived by aligning each allele's protein sequence to TEM-1,
+# independently from NCBI AMRFinderPlus and from BLDB; `concordant` compares the two.
+# source: ncbi | bldb | both.  indels listed separately, not folded into n_mutations.
+variant,accession,n_mutations,mutations,mutations_seq,indels,source,n_sources,concordant,bush_jacoby,phenotype,subclass,synonyms,product_name,pubmed
+TEM-1,WP_000027057.1,0,,,,both,2,yes,2b,broad spectrum,BETA-LACTAM,,broad-spectrum class A beta-lactamase TEM-1,"5326330,37255469"
+TEM-2,WP_011645017.1,1,Q39K,Q37K,,both,2,yes,2b,broad spectrum,BETA-LACTAM,,broad-spectrum class A beta-lactamase TEM-2,1107329
+TEM-3,WP_032488414.1,3,Q39K;E104K;G238S,Q37K;E102K;G236S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,CTX-1;TEM-14,extended-spectrum class A beta-lactamase TEM-3,"3316146,37255469"
+TEM-4,WP_063864911.1,4,L21F;E104K;G238S;T265M,L19F;E102K;G236S;T261M,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-4,2692515
+TEM-5,WP_109963600.1,3,R164S;A237T;E240K,R162S;A235T;E237K,,both,2,yes,2be,ESBL,CEPHALOSPORIN,CAZ-1,extended-spectrum class A beta-lactamase TEM-5,2550326
+TEM-6,WP_063864949.1,2,E104K;R164H,E102K;R162H,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-6,3312022
+TEM-7,WP_109874025.1,2,Q39K;R164S,Q37K;R162S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-7,3055178
+TEM-8,WP_063865014.1,4,Q39K;E104K;R164S;G238S,Q37K;E102K;R162S;G236S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,CAZ-2,extended-spectrum class A beta-lactamase TEM-8,2558614
+TEM-9,WP_102607453.1,4,L21F;E104K;R164S;T265M,L19F;E102K;R162S;T261M,,both,2,yes,2be,ESBL,CEPHALOSPORIN,RHH-1,extended-spectrum class A beta-lactamase TEM-9,3312022
+TEM-10,WP_000027061.1,2,R164S;E240K,R162S;E237K,,both,2,yes,2be,ESBL,CEPHALOSPORIN,TEM-23;MGH-1;TEM-E3,extended-spectrum class A beta-lactamase TEM-10,2684007
+TEM-11,WP_063864800.1,2,Q39K;R164H,Q37K;R162H,,both,2,yes,2be,ESBL,CEPHALOSPORIN,CAZ-lo,extended-spectrum class A beta-lactamase TEM-11,2073111
+TEM-12,WP_042065300.1,1,R164S,R162S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,YOU-2;CAZ-3;TEM-E2,extended-spectrum class A beta-lactamase TEM-12,9925535
+TEM-13,999969.1,2,Q39K;T265M,Q37K;T261M,,bldb,1,single_source,2b,broad spectrum,,,,
+TEM-14,,,,,,bldb_listed_no_sequence,0,,,,,TEM-3,,
+TEM-15,WP_032492108.1,2,E104K;G238S,E102K;G236S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-15,2073111
+TEM-16,WP_063864870.1,3,Q39K;E104K;R164H,Q37K;E102K;R162H,,both,2,yes,2be,ESBL,CEPHALOSPORIN,CAZ-7,extended-spectrum class A beta-lactamase TEM-16,3055178
+TEM-17,WP_063864877.1,1,E104K,E102K,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-17,10681352
+TEM-18,,2,Q39K;E104K,Q37K;E102K,,bldb,1,single_source,2be,ESBL,,,,
+TEM-19,WP_033560332.1,1,G238S,G236S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-19,2073111
+TEM-20,WP_063864893.1,2,M182T;G238S,M180T;G236S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-20,2184088
+TEM-21,WP_063864899.1,4,Q39K;E104K;H153R;G238S,Q37K;E102K;H151R;G236S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-21,2184088
+TEM-22,WP_063864906.1,4,Q39K;E104K;A237G;G238S,Q37K;E102K;A235G;G236S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-22,8239625
+TEM-23,,,,,,bldb_listed_no_sequence,0,,,,,TEM-10,,
+TEM-24,WP_015365452.1,5,Q39K;E104K;R164S;A237T;E240K,Q37K;E102K;R162S;A235T;E237K,,both,2,yes,2be,ESBL,CEPHALOSPORIN,CAZ-6,extended-spectrum class A beta-lactamase TEM-24,2558614
+TEM-25,999968.1,3,L21F;G238S;T265M,L19F;G236S;T261M,,bldb,1,single_source,2be,ESBL,,CTX-2,,
+TEM-26,WP_047028173.1,2,E104K;R164S,E102K;R162S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,YOU-1,extended-spectrum class A beta-lactamase TEM-26,1416892
+TEM-27,999967.1,3,R164H;E240K;T265M,R162H;E237K;T261M,,bldb,1,single_source,2be,ESBL,,,,
+TEM-28,WP_063864909.1,2,R164H;E240K,R162H;E237K,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-28,8787920
+TEM-29,WP_032490103.1,1,R164H,R162H,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-29,8586268
+TEM-30,WP_021561477.1,1,R244S,R241S,,both,2,yes,2br,broad spectrum,BETA-LACTAM,IRT-2;TRI-1;E-GUER,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-30,1490918
+TEM-31,WP_165539487.1,1,R244C,R241C,,both,2,yes,2br,broad spectrum,BETA-LACTAM,IRT-1;TRI-2;E-SAL,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-31,1490918
+TEM-32,WP_052944427.1,2,M69I;M182T,M67I;M180T,,both,2,yes,2br,broad spectrum,BETA-LACTAM,IRT-3,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-32,8257123
+TEM-33,WP_013279314.1,1,M69L,M67L,,both,2,yes,2br,broad spectrum,BETA-LACTAM,IRT-5,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-33,9925535
+TEM-34,WP_015379489.1,1,M69V,M67V,,both,2,yes,2br,broad spectrum,BETA-LACTAM,IRT-6,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-34,8067742
+TEM-35,WP_063864910.1,2,M69L;N276D,M67L;N272D,,both,2,yes,2br,broad spectrum,BETA-LACTAM,IRT-4,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-35,8067742
+TEM-36,WP_075985685.1,2,M69V;N276D,M67V;N272D,,both,2,yes,2br,broad spectrum,BETA-LACTAM,IRT-7,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-36,8067742
+TEM-37,WP_159373457.1,2,M69I;N276D,M67I;N272D,,both,2,yes,2br,broad spectrum,BETA-LACTAM,IRT-8,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-37,7726509
+TEM-38,,2,M69V;R275L,M67V;R271L,,bldb,1,single_source,2br,broad spectrum,,IRT-9,,
+TEM-39,WP_148044474.1,3,M69L;W165R;N276D,M67L;W163R;N272D,,both,2,yes,2br,broad spectrum,BETA-LACTAM,IRT-10,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-39,7726509
+TEM-40,WP_021526512.1,1,M69I,M67I,,both,2,yes,2br,broad spectrum,BETA-LACTAM,IRT-11;IRT-167,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-40,8585729
+TEM-41,,,,,,bldb_listed_no_sequence,0,,,,,IRT-12,,
+TEM-42,,,,,,bldb_listed_no_sequence,0,,,,,TEM-P116,,
+TEM-43,WP_063864912.1,3,E104K;R164H;M182T,E102K;R162H;M180T,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-43,9661002
+TEM-44,,2,Q39K;R244S,Q37K;R241S,,bldb,1,single_source,2br,broad spectrum,,IRT-13;IRT2-2,,
+TEM-45,WP_063864913.1,2,M69L;R275Q,M67L;R271Q,,both,2,yes,2br,broad spectrum,BETA-LACTAM,IRT-14,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-45,9021194
+TEM-46,,4,Q39K;E104K;R164S;E240K,Q37K;E102K;R162S;E237K,,bldb,1,single_source,2be,ESBL,,CAZ-9,,
+TEM-47,WP_063864914.1,3,G238S;E240K;T265M,G236S;E237K;T261M,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-47,9517925
+TEM-48,WP_063864915.1,4,L21F;G238S;E240K;T265M,L19F;G236S;E237K;T261M,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-48,9517925
+TEM-49,WP_063864916.1,5,L21F;G238S;E240K;T265M;S268G,L19F;G236S;E237K;T261M;S264G,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-49,9517925
+TEM-50,,4,M69V;E104K;G238S;N276D,M67V;E102K;G236S;N272D,,bldb,1,single_source,2ber,ESBL + IRT,,CMT-1,,
+TEM-51,WP_511185584.1,1,R244H,R241H,,both,2,yes,2br,broad spectrum,BETA-LACTAM,IRT-15,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-51,9371365
+TEM-52,WP_015058977.1,3,E104K;M182T;G238S,E102K;M180T;G236S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-52,9449269
+TEM-53,WP_063864923.1,2,L21F;R164S,L19F;R162S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-53,9925535
+TEM-54,WP_063864930.1,1,R244L,R241L,,both,2,yes,2br,broad spectrum,BETA-LACTAM,,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-54,9925535
+TEM-55,WP_063864938.1,1,G218E,G216E,,both,2,yes,2b,broad spectrum,BETA-LACTAM,,broad-spectrum class A beta-lactamase TEM-55,
+TEM-56,,,,,,bldb_listed_no_sequence,0,,2be,ESBL,,,,
+TEM-57,WP_032492330.1,1,G92D,G90D,,both,2,yes,2b,broad spectrum,BETA-LACTAM,,broad-spectrum class A beta-lactamase TEM-57,10543745
+TEM-58,,2,R244S;V262I,R241S;V258I,,bldb,1,single_source,2br,broad spectrum,,,,
+TEM-59,,,,,,bldb_listed_no_sequence,0,,,,,IRT-17;TEM-P114,,
+TEM-60,WP_032489150.1,7,Q39K;L51P;E104K;R164S;A187R;S223C;F230L,Q37K;L49P;E102K;R162S;A185R;S221C;F228L,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-60,9624494
+TEM-61,WP_188240090.1,3,Q39K;R164H;E240K,Q37K;R162H;E237K,,both,2,yes,2be,ESBL,CEPHALOSPORIN,CAZ-hi,extended-spectrum class A beta-lactamase TEM-61,2665644
+TEM-62,,,,,,bldb_listed_no_sequence,0,,,,,,,
+TEM-63,WP_055314004.1,4,L21F;E104K;R164S;M182T,L19F;E102K;R162S;M180T,,both,2,yes,2be,ESBL,CEPHALOSPORIN,TEM-64,extended-spectrum class A beta-lactamase TEM-63,11120950
+TEM-64,,,,,,bldb_listed_no_sequence,0,,,,,TEM-63,,
+TEM-65,,4,I13L;L21I;Q39K;R244C,I11L;L19I;Q37K;R241C,,bldb,1,single_source,2br,broad spectrum,,IRT-16,,
+TEM-66,,4,Q39K;G92D;E104K;G238S,Q37K;G90D;E102K;G236S,,bldb,1,single_source,2be,ESBL,,,,
+TEM-67,WP_032490504.1,3,L21I;Q39K;R244C,L19I;Q37K;R241C,,both,2,yes,2br,broad spectrum,BETA-LACTAM,,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-67,12499163
+TEM-68,WP_032489741.1,4,G238S;E240K;T265M;R275L,G236S;E237K;T261M;R271L,,both,2,yes,2ber,ESBL,CEPHALOSPORIN,CMT-2,inhibitor-resistant extended-spectrum class A beta-lactamase TEM-68,10817699
+TEM-69,,,,,,bldb_listed_no_sequence,0,,,,,,,
+TEM-70,WP_063864974.1,1,R204Q,R202Q,,both,2,yes,?,,BETA-LACTAM,,class A beta-lactamase TEM-70,23643553
+TEM-71,WP_032490155.1,2,G238S;E240K,G236S;E237K,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-71,12019125
+TEM-72,WP_032489614.1,4,Q39K;M182T;G238S;E240K,Q37K;M180T;G236S;E237K,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-72,10952610
+TEM-73,,3,L21F;R244C;T265M,L19F;R241C;T261M,,bldb,1,single_source,2br,broad spectrum,,IRT-18,,
+TEM-74,,3,L21F;R244S;T265M,L19F;R241S;T261M,,bldb,1,single_source,2br,broad spectrum,,IRT-19,,
+TEM-75,,,,,,bldb_listed_no_sequence,0,,,,,TEM-P117,,
+TEM-76,WP_063864990.1,1,S130G,S128G,,both,2,yes,2br,broad spectrum,BETA-LACTAM,IRT-20,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-76,10991849
+TEM-77,WP_063864996.1,2,M69L;R244S,M67L;R241S,,both,2,yes,2br,broad spectrum,BETA-LACTAM,IRT-21,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-77,"10543745,10991849"
+TEM-78,WP_063865003.1,3,M69V;W165R;N276D,M67V;W163R;N272D,,both,2,yes,2br,broad spectrum,BETA-LACTAM,IRT-22,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-78,10991849
+TEM-79,WP_063865008.1,1,R244G,R241G,,both,2,yes,2br,broad spectrum,BETA-LACTAM,,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-79,10991849
+TEM-80,WP_063865024.1,3,M69L;I127V;N276D,M67L;I125V;N272D,,both,2,yes,2br,broad spectrum,BETA-LACTAM,IRT-24,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-80,11959543
+TEM-81,WP_063865030.1,2,M69L;I127V,M67L;I125V,,both,2,yes,2br,broad spectrum,BETA-LACTAM,,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-81,10991849
+TEM-82,WP_063865036.1,2,M69V;R275Q,M67V;R271Q,,both,2,yes,2br,broad spectrum,BETA-LACTAM,,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-82,10991849
+TEM-83,WP_063865043.1,3,M69L;W165C;R275Q,M67L;W163C;R271Q,,both,2,yes,2br,broad spectrum,BETA-LACTAM,,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-83,10991849
+TEM-84,WP_063865053.1,1,N276D,N272D,,both,2,yes,2br,broad spectrum,BETA-LACTAM,,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-84,10991849
+TEM-85,WP_032490101.1,4,L21F;R164S;E240K;T265M,L19F;R162S;E237K;T261M,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-85,15855509
+TEM-86,WP_032490102.1,5,L21F;R164S;A237T;E240K;T265M,L19F;R162S;A235T;E237K;T261M,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-86,15855509
+TEM-87,WP_032489893.1,5,Q6K;E104K;D163H;R164C;M182T,Q4K;E102K;D161H;R162C;M180T,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-87,11850290
+TEM-88,WP_032489980.1,4,E104K;M182T;G196D;G238S,E102K;M180T;G194D;G236S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-88,11709362
+TEM-89,,,,,,bldb_listed_no_sequence,0,,,,,CMT-3;TEM-P120,,
+TEM-90,WP_032490026.1,1,D115G,D113G,,both,2,yes,2b,broad spectrum,BETA-LACTAM,TLE-1,broad-spectrum class A beta-lactamase TEM-90,11557499
+TEM-91,WP_063865088.1,3,R164C;M182T;E240K,R162C;M180T;E237K,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-91,12937007
+TEM-92,WP_063865103.1,4,Q6K;E104K;M182T;G238S,Q4K;E102K;M180T;G236S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-92,11257046
+TEM-93,WP_032490317.1,3,M182T;G238S;E240K,M180T;G236S;E237K,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-93,15855509
+TEM-94,WP_032490318.1,5,L21F;E104K;M182T;G238S;T265M,L19F;E102K;M180T;G236S;T261M,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-94,15855509
+TEM-95,WP_061659705.1,1,P145A,P143A,,both,2,yes,2b,broad spectrum,BETA-LACTAM,,broad-spectrum class A beta-lactamase TEM-95,12234838
+TEM-96,WP_063865129.1,1,D163G,D161G,,both,2,yes,?,,BETA-LACTAM,,class A beta-lactamase TEM-96,24499167
+TEM-97,WP_063865132.1,4,S4D;I5P;M69V;H289L,S2D;I3P;M67V;H285L,,both,2,yes,,,BETA-LACTAM,IRT-6,class A beta-lactamase TEM-97,
+TEM-98,WP_063865138.1,3,S4D;I5P;H289L,S2D;I3P;H285L,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-98,
+TEM-99,WP_063865144.1,4,S4D;I5P;R244S;H289L,S2D;I3P;R241S;H285L,,both,2,yes,,,BETA-LACTAM,IRT-2;TRI-2;E-GUER,class A beta-lactamase TEM-99,
+TEM-100,,,,,,bldb_listed_no_sequence,0,,,,,,,
+TEM-101,WP_063864793.1,4,Q39K;G238S;E240K;A280V,Q37K;G236S;E237K;A276V,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-101,3055178
+TEM-102,WP_063864794.1,4,A25V;H26R;A184V;L250V,A23V;H24R;A182V;L247V,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-102,12878521
+TEM-103,WP_094353585.1,1,R275L,R271L,,both,2,yes,2br,broad spectrum,BETA-LACTAM,IRT-28,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-103,12384377
+TEM-104,WP_063864795.1,1,A280V,A276V,,both,2,yes,?,,BETA-LACTAM,,class A beta-lactamase TEM-104,
+TEM-105,WP_032221497.1,1,S124N,S122N,,both,2,yes,?,,BETA-LACTAM,,class A beta-lactamase TEM-105,16533535
+TEM-106,WP_063864796.1,2,E104K;M182T,E102K;M180T,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-106,11959586
+TEM-107,WP_063864797.1,4,E104K;R164H;M182T;G238S,E102K;R162H;M180T;G236S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-107,11959586
+TEM-108,WP_063864798.1,5,S4D;I5P;V80E;G196S;N276S,S2D;I3P;V78E;G194S;N272S,,both,2,yes,?,,BETA-LACTAM,,class A beta-lactamase TEM-108,15297528
+TEM-109,WP_063864799.1,3,M69L;E104K;R164H,M67L;E102K;R162H,,both,2,yes,2ber,ESBL,CEPHALOSPORIN,CMT-5,inhibitor-resistant extended-spectrum class A beta-lactamase TEM-109,16251281
+TEM-110,WP_032494237.1,2,L21F;T265M,L19F;T261M,,both,2,yes,?2b,broad spectrum,BETA-LACTAM,,broad-spectrum class A beta-lactamase TEM-110,18292096
+TEM-111,WP_063864801.1,3,E104K;G238D;T265M,E102K;G236D;T261M,,both,2,yes,?,,BETA-LACTAM,,class A beta-lactamase TEM-111,22450979
+TEM-112,WP_063864802.1,2,H153R;G238S,H151R;G236S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-112,15282240
+TEM-113,WP_063864803.1,4,Q39K;E104K;M182T;G238S,Q37K;E102K;M180T;G236S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-113,15282240
+TEM-114,WP_063864804.1,4,Q39K;R164S;A237T;E240K,Q37K;R162S;A235T;E237K,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-114,15282240
+TEM-115,WP_063864805.1,2,L21F;R164H,L19F;R162H,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-115,15047521
+TEM-116,WP_000027050.1,2,V84I;A184V,V82I;A182V,,both,2,yes,2b,ESBL,BETA-LACTAM,,broad-spectrum class A beta-lactamase TEM-116,15243036
+TEM-117,,1,L21F,L19F,,bldb,1,single_source,,,,,,
+TEM-118,,,,,,bldb_listed_no_sequence,0,,,,,TEM-HM;TEM-P118,,
+TEM-119,,,,,,bldb_listed_no_sequence,0,,,,,,,
+TEM-120,WP_063864806.1,2,L21F;G238S,L19F;G236S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-120,15047521
+TEM-121,WP_063864807.1,6,Q39K;E104K;R164S;A237T;E240K;R244S,Q37K;E102K;R162S;A235T;E237K;R241S,,both,2,yes,2ber,ESBL,CEPHALOSPORIN,CMT-4,inhibitor-resistant extended-spectrum class A beta-lactamase TEM-121,15561821
+TEM-122,WP_063864808.1,1,R275Q,R271Q,,both,2,yes,2br,broad spectrum,BETA-LACTAM,,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-122,15105100
+TEM-123,WP_063864809.1,4,Q6K;E104K;G238S;R275A,Q4K;E102K;G236S;R271A,delA248,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-123,
+TEM-124,WP_063864810.1,4,Q6K;E104K;M182T;R275A,Q4K;E102K;M180T;R271A,delA248,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-124,
+TEM-125,WP_063864811.1,5,F16L;M69L;R164S;W165R;N276D,F14L;M67L;R162S;W163R;N272D,,both,2,yes,2ber,ESBL,CEPHALOSPORIN,CMT-type,inhibitor-resistant extended-spectrum class A beta-lactamase TEM-125,16801418
+TEM-126,WP_063864819.1,2,D179E;M182T,D177E;M180T,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-126,15282240
+TEM-127,WP_032490959.1,1,H158N,H156N,,both,2,yes,2b,broad spectrum,BETA-LACTAM,,broad-spectrum class A beta-lactamase TEM-127,15650379
+TEM-128,WP_032490960.1,1,D157E,D155E,,both,2,yes,2b,broad spectrum,BETA-LACTAM,,broad-spectrum class A beta-lactamase TEM-128,15650379
+TEM-129,WP_063864833.1,3,Q39K;E104K;R164S,Q37K;E102K;R162S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,inhibitor-resistant extended-spectrum class A beta-lactamase TEM-129,"15472005,40167371"
+TEM-130,WP_063864843.1,5,D35P;Q39K;E104K;R164S;A237T,D33P;Q37K;E102K;R162S;A235T,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-130,20138476
+TEM-131,WP_063864850.1,5,L21F;E104K;R164S;M182T;A237T,L19F;E102K;R162S;M180T;A235T,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-131,15504851
+TEM-132,WP_032490956.1,3,R164H;I173V;E240K,R162H;I171V;E237K,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-132,15980402
+TEM-133,WP_063864851.1,3,L21F;E104K;R164S,L19F;E102K;R162S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-133,15855544
+TEM-134,WP_063864852.1,4,Q39K;E104K;R164H;G238S,Q37K;E102K;R162H;G236S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-134,15793140
+TEM-135,WP_015058868.1,1,M182T,M180T,,both,2,yes,2b,broad spectrum,BETA-LACTAM,,broad-spectrum class A beta-lactamase TEM-135,15731203
+TEM-136,WP_063864853.1,4,R164S;A237T;E240K;S268G,R162S;A235T;E237K;S264G,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-136,16531430
+TEM-137,WP_063864854.1,2,R164S;E240R,R162S;E237R,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-137,17561568
+TEM-138,WP_032491283.1,3,E104K;N175I;G238S,E102K;N173I;G236S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-138,16940125
+TEM-139,WP_032491449.1,4,Q39K;L49M;E104K;G238S,Q37K;L47M;E102K;G236S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-139,17382521
+TEM-140,,,,,,bldb_listed_no_sequence,0,,,,,Superseded;by;TEM-141,,
+TEM-141,WP_032491376.1,1,K34E,K32E,,both,2,yes,2b,broad spectrum,BETA-LACTAM,,broad-spectrum class A beta-lactamase TEM-141,17881870
+TEM-142,WP_063864855.1,3,E104K;G238N;T265M,E102K;G236N;T261M,,both,2,yes,?,,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-142,
+TEM-143,WP_063864856.1,1,R164C,R162C,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-143,
+TEM-144,WP_021598056.1,2,R164C;E240K,R162C;E237K,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-144,16436745
+TEM-145,WP_063864857.1,2,L221M;R244H,L219M;R241H,,both,2,yes,2br,broad spectrum,BETA-LACTAM,,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-145,
+TEM-146,WP_063864858.1,2,T114P;R244H,T112P;R241H,,both,2,yes,?,,BETA-LACTAM,,class A beta-lactamase TEM-146,
+TEM-147,WP_063864859.1,2,R164H;A224V,R162H;A222V,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-147,
+TEM-148,WP_048235862.1,1,T188K,T186K,,both,2,yes,?,,BETA-LACTAM,,class A beta-lactamase TEM-148,
+TEM-149,WP_063864860.1,4,E104K;R164S;M182T;E240V,E102K;R162S;M180T;E237V,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-149,18160520
+TEM-150,WP_063864861.1,1,E28D,E26D,,both,2,yes,?,,BETA-LACTAM,,class A beta-lactamase TEM-150,
+TEM-151,WP_063864862.1,4,M69V;R164H;N276D;A284G,M67V;R162H;N272D;A280G,,both,2,yes,2ber,ESBL,CEPHALOSPORIN,CMT-type,inhibitor-resistant extended-spectrum class A beta-lactamase TEM-151,17220412
+TEM-152,WP_063864863.1,4,M69V;R164H;E240K;N276D,M67V;R162H;E237K;N272D,,both,2,yes,2ber,ESBL,CEPHALOSPORIN,CMT-type,inhibitor-resistant extended-spectrum class A beta-lactamase TEM-152,17220412
+TEM-153,WP_063864864.1,3,E104K;M182T;G267V,E102K;M180T;G263V,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-153,23579192
+TEM-154,WP_063864865.1,2,M69L;R164S,M67L;R162S,,both,2,yes,2ber,ESBL,CEPHALOSPORIN,CMT-type,inhibitor-resistant extended-spectrum class A beta-lactamase TEM-154,17913717
+TEM-155,WP_063864866.1,3,Q39K;R164S;E240K,Q37K;R162S;E237K,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-155,19075050
+TEM-156,WP_061158039.1,1,M155I,M153I,,both,2,yes,?,,BETA-LACTAM,,class A beta-lactamase TEM-156,
+TEM-157,WP_063864867.1,3,V84I;N100S;A184V,V82I;N98S;A182V,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-157,18653970
+TEM-158,WP_063864868.1,3,M69L;R164S;N276D,M67L;R162S;N272D,,both,2,yes,2ber,ESBL,CEPHALOSPORIN,CMT-9,inhibitor-resistant extended-spectrum class A beta-lactamase TEM-158,17709463
+TEM-159,WP_063864869.1,3,L21F;M69I;M182T,L19F;M67I;M180T,,both,2,yes,2br,broad spectrum,BETA-LACTAM,,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-159,18292096
+TEM-160,WP_063864871.1,2,Q39K;M69V,Q37K;M67V,,both,2,yes,2br,broad spectrum,BETA-LACTAM,,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-160,18292096
+TEM-161,,5,Q6K;E104K;R164H;M182T;R275A,Q4K;E102K;R162H;M180T;R271A,delA248,bldb,1,single_source,?,,,,,
+TEM-162,WP_063864872.1,7,E28K;D38N;E64K;V84I;N100S;L102V;A184V,E26K;D36N;E62K;V82I;N98S;L100V;A182V,,both,2,yes,?,,BETA-LACTAM,,class A beta-lactamase TEM-162,
+TEM-163,WP_063864873.1,2,R275Q;H289L,R271Q;H285L,,both,2,yes,?2br,broad spectrum,BETA-LACTAM,,broad-spectrum class A beta-lactamase TEM-163,25444130
+TEM-164,WP_032492113.1,2,L40V;I279T,L38V;I275T,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-164,19728777
+TEM-165,,2,R164S;M182T,R162S;M180T,,bldb,1,single_source,?,,,,,
+TEM-166,WP_063864874.1,1,R120G,R118G,,both,2,yes,?,,BETA-LACTAM,,class A beta-lactamase TEM-166,
+TEM-167,WP_063864875.1,5,L21F;E104K;A224V;G238S;T265M,L19F;E102K;A222V;G236S;T261M,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-167,27672380
+TEM-168,WP_063864876.1,1,T265M,T261M,,both,2,yes,?2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-168,19687235
+TEM-169,WP_060615518.1,2,M69L;W165G,M67L;W163G,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-169,19785534
+TEM-170,,1,G283C,G279C,,bldb,1,single_source,?,,,,,
+TEM-171,WP_015058867.1,1,V84I,V82I,,both,2,yes,?,,BETA-LACTAM,,class A beta-lactamase TEM-171,21903826
+TEM-172,,3,A213V;R244S;V262I,A211V;R241S;V258I,,bldb,1,single_source,?,,,,,
+TEM-173,,2,A213V;R244S,A211V;R241S,,bldb,1,single_source,?,,,,,
+TEM-174,,1,A213V,A211V,,bldb,1,single_source,?,,,,,
+TEM-175,,,,,,bldb_listed_no_sequence,0,,,,,,,
+TEM-176,WP_038976851.1,1,A224V,A222V,,both,2,yes,?,,BETA-LACTAM,,class A beta-lactamase TEM-176,23643553
+TEM-177,WP_063864878.1,7,Q6K;Q39K;E104K;R164S;M182T;A237T;E240K,Q4K;Q37K;E102K;R162S;M180T;A235T;E237K,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-177,23210906
+TEM-178,WP_063864879.1,7,A42S;R43T;V44S;P145S;K146Q;R178A;G238R,A40S;R41T;V42S;P143S;K144Q;R176A;G236R,delE212,both,2,yes,2ber,ESBL,CEPHALOSPORIN,,inhibitor-resistant extended-spectrum class A beta-lactamase TEM-178,9371336
+TEM-179,,,,,,bldb_listed_no_sequence,0,,,,,,,
+TEM-180,,,,,,bldb_listed_no_sequence,0,,,,,,,
+TEM-181,WP_000027060.1,1,A184V,A182V,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-181,21947397
+TEM-182,WP_063864880.1,3,M69I;W165L;R275L,M67I;W163L;R271L,,both,2,yes,2br,broad spectrum,BETA-LACTAM,,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-182,23335113
+TEM-183,WP_063864881.1,1,F230L,F228L,,both,2,yes,2b,broad spectrum,BETA-LACTAM,,broad-spectrum class A beta-lactamase TEM-183,21752977
+TEM-184,WP_063864882.1,5,Q6K;E104K;I127V;R164S;M182T,Q4K;E102K;I125V;R162S;M180T,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-184,29941651
+TEM-185,WP_063864883.1,2,M69L;W165R,M67L;W163R,,both,2,yes,2br,broad spectrum,BETA-LACTAM,,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-185,22491692
+TEM-186,WP_063864884.1,1,D176N,D174N,,both,2,yes,2b,broad spectrum,BETA-LACTAM,,broad-spectrum class A beta-lactamase TEM-186,22397509
+TEM-187,WP_032494853.1,4,L21F;R164H;A184V;T265M,L19F;R162H;A182V;T261M,delW290,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-187,23478954
+TEM-188,WP_063864885.1,3,L21F;G238S;E240K,L19F;G236S;E237K,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-188,22871227
+TEM-189,WP_063864886.1,2,M69L;E240K,M67L;E237K,,both,2,yes,?,,BETA-LACTAM,,class A beta-lactamase TEM-189,
+TEM-190,WP_063864887.1,3,M69L;W165G;N276D,M67L;W163G;N272D,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-190,
+TEM-191,WP_077064889.1,1,E240K,E237K,,both,2,yes,?,,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-191,"22718774,26409063"
+TEM-192,,,,,,bldb_listed_no_sequence,0,,,,,TEM-P14,,
+TEM-193,WP_063864888.1,10,N136H;L138F;R164C;E166G;E168K;N170T;N175H;M186V;T188N;L220I,N134H;L136F;R162C;E164G;E166K;N168T;N173H;M184V;T186N;L218I,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-193,
+TEM-194,WP_063864889.1,11,Q99R;L137I;G156R;N175H;A185P;M186V;K192T;G196V;Q205P;Q206R;L220I,Q97R;L135I;G154R;N173H;A183P;M184V;K190T;G194V;Q203P;Q204R;L218I,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-194,
+TEM-195,WP_063864890.1,4,Q99R;R164C;N175H;M186V,Q97R;R162C;N173H;M184V,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-195,24499167
+TEM-196,WP_099156041.1,1,L57F,L55F,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-196,
+TEM-197,WP_063864891.1,3,E104K;A184V;G238S,E102K;A182V;G236S,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-197,
+TEM-198,WP_063864892.1,1,T271I,T267I,,both,2,yes,?,,BETA-LACTAM,,class A beta-lactamase TEM-198,
+TEM-199,,,,,,bldb_listed_no_sequence,0,,,,,TEM-P121,,
+TEM-200,,,,,,bldb_listed_no_sequence,0,,2be,ESBL,,,,
+TEM-201,WP_063864894.1,2,L30V;S268G,L28V;S264G,,both,2,yes,?,,BETA-LACTAM,,class A beta-lactamase TEM-201,24701189
+TEM-202,,,,,,bldb_listed_no_sequence,0,,2be,ESBL,,,,
+TEM-203,,,,,,bldb_listed_no_sequence,0,,,,,,,
+TEM-204,,5,Q6K;E104K;R164H;M182T;G238S,Q4K;E102K;R162H;M180T;G236S,,bldb,1,single_source,2be,ESBL,,,,
+TEM-205,WP_063864895.1,5,V84I;E104K;R164S;M182T;A184V,V82I;E102K;R162S;M180T;A182V,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-205,
+TEM-206,WP_040197984.1,1,A11T,A9T,,both,2,yes,2b,broad spectrum,BETA-LACTAM,,broad-spectrum class A beta-lactamase TEM-206,
+TEM-207,WP_063864896.1,1,E240G,E237G,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-207,
+TEM-208,WP_063864897.1,1,L102F,L100F,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-208,
+TEM-209,WP_063864898.1,1,G41D,G39D,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-209,
+TEM-210,WP_032072208.1,2,L49M;M69L,L47M;M67L,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-210,24920651
+TEM-211,WP_063864900.1,6,Q6K;E104K;S130T;M182T;G238S;R275L,Q4K;E102K;S128T;M180T;G236S;R271L,,both,2,yes,2be,ESBL,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-211,
+TEM-212,WP_063864901.1,1,Y105N,Y103N,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-212,
+TEM-213,WP_055314508.1,1,Y105F,Y103F,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-213,28636609
+TEM-214,WP_063864902.1,1,I13F,I11F,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-214,
+TEM-215,WP_050190632.1,1,H153R,H151R,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-215,
+TEM-216,WP_063864903.1,2,A11S;R43P,A9S;R41P,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-216,
+TEM-217,WP_063864904.1,1,I263M,I259M,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-217,
+TEM-218,,,,,,bldb_listed_no_sequence,0,,,,,,,
+TEM-219,WP_063864905.1,1,V262F,V258F,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-219,
+TEM-220,WP_063864907.1,2,M182T;A185T,M180T;A183T,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-220,25367903
+TEM-221,,,,,,bldb_listed_no_sequence,0,,,,,,,
+TEM-222,,,,,,bldb_listed_no_sequence,0,,,,,,,
+TEM-223,,,,,,bldb_listed_no_sequence,0,,,,,,,
+TEM-224,WP_063864908.1,5,Q6K;E104K;S130T;R164S;M182T,Q4K;E102K;S128T;R162S;M180T,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-224,
+TEM-225,WP_075985686.1,4,E104K;M182T;G238S;A270V,E102K;M180T;G236S;A266V,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-225,
+TEM-226,WP_085562398.1,3,E104K;A224V;G238S,E102K;A222V;G236S,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-226,
+TEM-227,WP_085562406.1,5,Q39K;E104K;D115N;G238S;A284T,Q37K;E102K;D113N;G236S;A280T,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-227,
+TEM-228,WP_164461302.1,1,A185T,A183T,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-228,
+TEM-229,WP_080699425.1,3,V84I;A184V;I260V,V82I;A182V;I256V,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-229,
+TEM-230,WP_104009854.1,2,S235T;T265M,S233T;T261M,,both,2,yes,,,CEPHALOSPORIN,,extended-spectrum class A beta-lactamase TEM-230,
+TEM-231,WP_104009855.1,1,M182I,M180I,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-231,
+TEM-232,WP_109545059.1,2,R65S;R164S,R63S;R162S,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-232,
+TEM-233,WP_109791184.1,4,Q90H;Y105S;S106P;R275A,Q88H;Y103S;S104P;R271A,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-233,
+TEM-234,WP_109791210.1,1,A270S,A266S,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-234,
+TEM-235,WP_110174956.1,1,A232D,A230D,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-235,19713526
+TEM-236,WP_116786831.1,2,R164C;M182T,R162C;M180T,,both,2,yes,,ESBL,BETA-LACTAM,,extended-spectrum class A beta-lactamase TEM-236,
+TEM-237,WP_122630841.1,1,S268G,S264G,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-237,
+TEM-238,WP_131419583.1,3,M69I;W165R;M182T,M67I;W163R;M180T,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-238,
+TEM-239,WP_197098296.1,1,H7Y,H5Y,insQ@5,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-239,
+TEM-240,WP_150823495.1,2,M182T;R241H,M180T;R238H,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-240,
+TEM-241,WP_148044472.1,3,Q39K;H153R;R164H,Q37K;H151R;R162H,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-241,
+TEM-242,WP_148044473.1,3,E104K;R164S;M182T,E102K;R162S;M180T,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-242,
+TEM-243,WP_197749416.1,2,L12R;I13R,L10R;I11R,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-243,
+TEM-244,WP_219860710.1,1,E28A,E26A,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-244,34206498
+TEM-245,WP_242934125.1,1,P167S,P165S,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-245,
+TEM-246,WP_242934126.1,2,P22H;G87W,P20H;G85W,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-246,
+TEM-247,WP_256875635.1,1,L138F,L136F,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-247,
+TEM-248,WP_262697192.1,1,L30V,L28V,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-248,
+TEM-249,WP_262697193.1,1,H289D,H285D,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-249,
+TEM-250,WP_279240809.1,4,L21F;R164H;E240K;T265M,L19F;R162H;E237K;T261M,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-250,
+TEM-251,WP_222898572.1,3,M69I;W165L;M182T,M67I;W163L;M180T,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-251,
+TEM-252,WP_355410643.1,3,R164S;E240K;S268G,R162S;E237K;S264G,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-252,
+TEM-253,WP_375516111.1,2,F16S;I279T,F14S;I275T,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-253,
+TEM-254,WP_375516112.1,3,F16S;M69L;W165G,F14S;M67L;W163G,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-254,
+TEM-255,WP_373639220.1,1,L201I,L199I,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-255,
+TEM-256,WP_110924831.1,1,A217T,A215T,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-256,
+TEM-257,WP_373610049.1,1,M182V,M180V,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-257,
+TEM-258,WP_394294918.1,2,Q39K;M69L,Q37K;M67L,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-258,
+TEM-259,WP_326389969.1,1,A86T,A84T,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-259,
+TEM-260,WP_420354202.1,1,L49M,L47M,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-260,
+TEM-261,WP_420354203.1,3,M69V;E104K;M182T,M67V;E102K;M180T,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-261,
+TEM-262,WP_420354204.1,6,Q6K;E104K;R164S;M182T;A237T;E240K,Q4K;E102K;R162S;M180T;A235T;E237K,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-262,
+TEM-263,WP_420354205.1,1,W165L,W163L,,both,2,yes,,IR broad spectrum,BETA-LACTAM,,inhibitor-resistant broad-spectrum class A beta-lactamase TEM-263,34463568
+TEM-264,WP_430702262.1,1,P252L,P249L,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-264,
+TEM-265,WP_446913751.1,2,A284S;L286P,A280S;L282P,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-265,
+TEM-266,WP_446913752.1,3,A284S;L286P;I287N,A280S;L282P;I283N,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-266,
+TEM-267,WP_446913753.1,1,F230C,F228C,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-267,
+TEM-268,WP_446913754.1,2,G251R;G267A,G248R;G263A,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-268,
+TEM-269,WP_446913755.1,2,F230V;A280G,F228V;A276G,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-269,
+TEM-270,WP_201165842.1,1,G267A,G263A,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-270,
+TEM-271,WP_446913756.1,3,P219T;R222G;F230V,P217T;R220G;F228V,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-271,
+TEM-272,WP_032227889.1,1,F230V,F228V,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-272,
+TEM-273,WP_498365751.1,3,E104K;H153R;G238S,E102K;H151R;G236S,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-273,
+TEM-274,WP_498365752.1,3,S4D;I5P;N276S,S2D;I3P;N272S,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-274,
+TEM-275,WP_498365753.1,2,S4D;I5P,S2D;I3P,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-275,
+TEM-276,WP_498365754.1,2,E104K;G238R,E102K;G236R,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-276,
+TEM-277,WP_498365755.1,3,Q39K;G238S;T265M,Q37K;G236S;T261M,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-277,
+TEM-278,WP_498365756.1,2,R164S;G238S,R162S;G236S,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-278,
+TEM-279,WP_498365757.1,3,F8S;R164S;G238S,F6S;R162S;G236S,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-279,
+TEM-280,WP_498365758.1,4,F8S;E104K;R164S;G238S,F6S;E102K;R162S;G236S,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-280,
+TEM-281,WP_498365759.1,4,S4D;I5P;G196S;N276S,S2D;I3P;G194S;N272S,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-281,
+TEM-282,WP_498365760.1,3,Q39K;M69I;T265M,Q37K;M67I;T261M,,both,2,yes,,,BETA-LACTAM,,class A beta-lactamase TEM-282,

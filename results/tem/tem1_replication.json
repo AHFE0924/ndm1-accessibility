@@ -1,0 +1,58 @@
+{
+  "readout": "stiffler_amp_2500",
+  "n_measured": 4997,
+  "n_clinical_subs": 158,
+  "n_clinical_pos": 109,
+  "position": {
+    "n_clin": 97,
+    "n_other": 166,
+    "mean_clin": -1.0120899350066344,
+    "mean_other": -1.2477754799550858,
+    "p": 0.027558102240557426,
+    "auc": 0.5814805614209415,
+    "auc_ci": [
+      0.5114506012371354,
+      0.6543029047438341
+    ]
+  },
+  "substitution": {
+    "n_clin": 141,
+    "median_pctile": 62.09725835501301,
+    "p": 1.6914673693653441e-07,
+    "auc": 0.6290017759706498,
+    "auc_ci": [
+      0.5863561507421884,
+      0.6697388527785872
+    ]
+  },
+  "mechanism": {
+    "blosum_clin": -0.2765957446808511,
+    "blosum_other": -1.4161861614497528,
+    "p": 1.871572451134326e-17,
+    "constraint_rho": 0.08263899009418604,
+    "constraint_p": 0.3299492102144162
+  },
+  "accessibility": {
+    "frac_clin": 0.9361702127659575,
+    "frac_all": 0.3093856313788273,
+    "or": 1.5611913626209977,
+    "p": 0.018202547675010367,
+    "funnel": [
+      {
+        "stage": "all measured",
+        "pool": 4997,
+        "clinical": 141
+      },
+      {
+        "stage": "1-nt accessible",
+        "pool": 1546,
+        "clinical": 132
+      },
+      {
+        "stage": "accessible AND fit",
+        "pool": 478,
+        "clinical": 53
+      }
+    ]
+  }
+}

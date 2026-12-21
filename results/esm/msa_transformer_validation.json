@@ -1,0 +1,6 @@
+{
+  "spearman": 0.9994404531048446,
+  "mean_abs_diff": 0.094122774528315,
+  "n_probe_cols": 16,
+  "groups": 16
+}

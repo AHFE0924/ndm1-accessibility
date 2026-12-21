@@ -1,0 +1,57 @@
+{
+  "readout": "0.031ug/mL_MEM_37C",
+  "n_measured": 5246,
+  "n_clinical_subs": 27,
+  "n_clinical_pos": 23,
+  "n_clinical_measured": 26,
+  "position": {
+    "n_clin": 23,
+    "mean_clin": -1.1917305473376347,
+    "mean_other": -1.9026991646263547,
+    "p": 0.049429912531890316,
+    "auc": 0.6042225800679908,
+    "auc_ci": [
+      0.49011100609853836,
+      0.7185099857250591
+    ]
+  },
+  "substitution": {
+    "median_pctile": 85.30308806709874,
+    "p": 4.155479851696396e-06,
+    "auc": 0.7529840848806366,
+    "auc_ci": [
+      0.65565279877916,
+      0.8508574491634703
+    ]
+  },
+  "mechanism": {
+    "blosum_clin": 0.07692307692307693,
+    "blosum_other": -1.1007662835249041,
+    "p": 2.175564381448464e-05,
+    "constraint_rho": -0.38864499920221796,
+    "constraint_p": 0.04974338712849839
+  },
+  "accessibility": {
+    "frac_clin": 1.0,
+    "frac_all": 0.34407167365611896,
+    "or": Infinity,
+    "p": 7.966234477855773e-13,
+    "funnel": [
+      {
+        "stage": "all measured",
+        "pool": 5246,
+        "clinical": 26
+      },
+      {
+        "stage": "1-nt accessible",
+        "pool": 1805,
+        "clinical": 26
+      },
+      {
+        "stage": "accessible AND fit",
+        "pool": 528,
+        "clinical": 16
+      }
+    ]
+  }
+}

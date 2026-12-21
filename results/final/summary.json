@@ -1,0 +1,12 @@
+{
+  "headline": "0.25_MEM_score",
+  "n_dms": 5041,
+  "n_common": 3287,
+  "n_predictors": 35,
+  "auc_measured_tolerance": 0.5683269476372924,
+  "best_predictor": "msa/msa_transformer",
+  "best_rho": 0.6469302751961242,
+  "mw_p": 0.4872562092146482,
+  "mw_p_amp": 0.8078986436217164,
+  "n_clinical_positions": 9
+}

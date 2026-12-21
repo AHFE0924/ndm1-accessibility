@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: >-
+  Clinically observed NDM-1 substitutions are codon-accessible and
+  chemically conservative: a prospectively validated model of
+  resistance-variant emergence
+message: If you use this software or data, please cite it as below.
+type: software
+authors:
+  - given-names: Amir Hezekiah
+    family-names: Espanto
+    affiliation: Independent researcher, Philippines
+repository-code: https://github.com/AHFE0924/ndm1-accessibility
+abstract: >-
+  Code and derived data showing that clinically observed substitutions in
+  NDM-1 and related beta-lactamases are selected at the level of the
+  substitution rather than the residue position, and that codon
+  accessibility and chemical conservatism account for most of the signal.
+  Includes a prospectively validated ranking model, a watchlist of
+  substitutions not yet observed clinically, and a control that detects
+  circular evaluation in variance-across-known-variants methods.
+keywords:
+  - antimicrobial resistance
+  - beta-lactamase
+  - NDM-1
+  - deep mutational scanning
+  - mutational accessibility
+  - protein language models
+  - molecular surveillance
+license: MIT
