@@ -35,3 +35,8 @@ submission-evaluation-standards.md
 
 # Run logs
 *.log
+
+# Pipeline bookkeeping (see run_all.sh)
+.pipeline_stamps/
+pipeline.log
+run_all_test.out

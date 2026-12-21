@@ -1,0 +1,11 @@
+# Keep shell scripts LF so they run on Linux and macOS after a Windows checkout.
+*.sh text eol=lf
+
+# Data files: let git normalise text, leave binaries alone.
+*.csv text
+*.json text
+*.bib text
+*.png binary
+*.npy binary
+*.gz binary
+*.pdb text

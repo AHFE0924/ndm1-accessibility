@@ -66,8 +66,21 @@ directory. See <https://github.com/dauparas/ProteinMPNN>.
 
 ## Reproducing
 
-Run from the repository root, in order. Steps marked **slow** are the language models; the rest
-are fast.
+Everything at once:
+
+```bash
+./run_all.sh                 # analysis + replication + figures, from the committed data/proc
+./run_all.sh --skip-slow     # the same without the neural models -- about 3 minutes
+./run_all.sh --from-raw      # also re-download and rebuild from public sources
+./run_all.sh --list          # show the steps without running anything
+```
+
+Steps are stamped on success, so `--resume` continues from wherever a run stopped. Output goes
+to `pipeline.log`; on failure the script prints the tail of it and tells you which step broke.
+A full `--skip-slow` run takes about 205 seconds and reproduces every number in the manuscript.
+
+Or run the steps yourself, from the repository root, in order. Steps marked **slow** are the
+language models; the rest are fast.
 
 ```bash
 python src/common.py                   # sequence, variants, label-set proof
