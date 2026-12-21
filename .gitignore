@@ -40,3 +40,9 @@ submission-evaluation-standards.md
 .pipeline_stamps/
 pipeline.log
 run_all_test.out
+
+# Cached PubMed responses: publisher abstract text, same reason as *_paper.json.
+pm*.json
+
+# Submission package: manuscript and correspondence stay local.
+msystems_submission/

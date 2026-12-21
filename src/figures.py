@@ -29,7 +29,7 @@ plt.rcParams.update({
     "xtick.color": INK2, "ytick.color": INK2, "text.color": INK,
     "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6,
     "axes.axisbelow": True, "axes.spines.top": False, "axes.spines.right": False,
-    "savefig.dpi": 200, "savefig.bbox": "tight", "legend.frameon": False,
+    "savefig.dpi": 600, "savefig.bbox": "tight", "legend.frameon": False,
 })
 
 DIVERGING = LinearSegmentedColormap.from_list(
