@@ -53,3 +53,11 @@ kinase/data/raw/mave_weng/
 # The kinase work is a separate, unpublished study and is deliberately not
 # part of this repository. It lives on disk but must not be committed here.
 kinase/
+
+# Submission correspondence. These are working documents for the journal, not
+# part of the code and data the paper's availability statement points to, and
+# they describe the submission as it is being prepared.
+COVER_LETTER.md
+PREPRINT_CORRECTION.md
+msystems_submission/CHECKLIST.md
+msystems_submission/cover_letter_msystems.md
