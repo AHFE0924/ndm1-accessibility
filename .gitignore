@@ -46,3 +46,7 @@ pm*.json
 
 # Submission package: manuscript and correspondence stay local.
 msystems_submission/
+
+# Kinase study: raw downloads are redundant with their public sources (~30 MB).
+# kinase/src/fetch_data.py and fetch_cds.py rebuild them; derived results are kept.
+kinase/data/raw/
