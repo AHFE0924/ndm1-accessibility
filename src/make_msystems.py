@@ -69,6 +69,7 @@ MANUAL_ABBREV = {
     "39540428": "Nucleic Acids Res",
     "30357350": "Nucleic Acids Res",
     "36635385": "Commun Biol",
+    "40836025": "NPJ Precis Oncol",
 }
 
 

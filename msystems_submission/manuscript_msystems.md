@@ -129,8 +129,13 @@ quantitative work measures *laboratory-selected* adaptive mutations drawn from c
 codon libraries, which by construction contain multi-nucleotide codon substitutions; we measure
 *clinically observed* substitutions, where the mutational supply is natural. Second, we compare
 accessibility directly against measured fitness as a filter on the same substitution space, and
-find it the stronger of the two. Third, we ask whether it supports prospective ranking, which
-to our knowledge has not been tested.
+find it the stronger of the two. Third, we ask whether it supports prospective ranking. The
+filter itself is already applied this way outside this enzyme family: a recent deep mutational
+scan of the EGFR kinase domain restricted its candidate resistance mutations to those reachable
+by a single nucleotide, on the stated grounds that complex codon changes are less likely to
+arise in patients, and one surviving candidate was later observed in two treated patients
+(33). What has not been tested, to our knowledge, is whether reachability ranks
+substitutions quantitatively rather than only admitting or excluding them.
 
 We are explicit about what is and is not surprising in the headline number. That 98% of clinical
 substitutions are single-nucleotide accessible is close to what one should expect a priori, since
@@ -142,14 +147,14 @@ and that excluding it concentrates the candidate pool threefold (“Codon access
 ### Ground truth
 
 The decisive change since earlier work on NDM variant prediction is the availability of
-measured fitness landscapes. Deep mutational scanning (33) now provides near-complete
+measured fitness landscapes. Deep mutational scanning (34) now provides near-complete
 substitution-level phenotypes for several β-lactamases; results are increasingly deposited in
-MaveDB (34, 35). For NDM-1, Chen and colleagues measured 5,041 missense
-substitutions across three antibiotics at three concentrations each (36); a second
+MaveDB (35, 36). For NDM-1, Chen and colleagues measured 5,041 missense
+substitutions across three antibiotics at three concentrations each (37); a second
 NDM-1 scan measures collateral fitness in the absence of antibiotic and is not a resistance
-readout (37). For TEM-1, two independent scans exist
-(38, 39); scans also exist for the metallo-enzyme VIM-2
-(40, 41) and for the CTX-M active site (42). Together these allow the question "which
+readout (38). For TEM-1, two independent scans exist
+(39, 40); scans also exist for the metallo-enzyme VIM-2
+(41, 42) and for the CTX-M active site (43). Together these allow the question "which
 substitutions become clinical" to be asked against measurement rather than inference.
 
 ### This work
@@ -228,8 +233,8 @@ reflect label scarcity in earlier work, not a property of the problem.
 
 ### The clinical signal is at the substitution, not the position
 
-From the NCBI Reference Gene Catalog, cross-checked against BLDB (43) and CARD
-(44), we assembled 100 NDM designations; 98 carry a deposited sequence and 96 a
+From the NCBI Reference Gene Catalog, cross-checked against BLDB (44) and CARD
+(45), we assembled 100 NDM designations; 98 carry a deposited sequence and 96 a
 point substitution, yielding 90 distinct substitutions at 68 positions. All 218 substitution
 calls agree with the NDM-1 reference residue.
 
@@ -371,7 +376,7 @@ component correlates *negatively* (ρ = −0.239). The diagnostic is cheap: subs
 invented "clinical" mutations and re-running the identical pipeline yields AUROC 1.000 ± 0.000
 over 20 draws. A method with genuine signal cannot score a random label set. We recommend this
 control for any variance-across-known-variants approach. **Disclosure.** The instance analysed here is not hypothetical and is not someone else's.
-An unrefereed preprint applying exactly this construction to NDM-1 (45) shares
+An unrefereed preprint applying exactly this construction to NDM-1 (46) shares
 an author with the present work. We cite it explicitly rather than describing the failure mode
 in the abstract, because self-correction is defensible and concealment is not. Two points of
 accuracy about it: its reported AUROC of 0.792 could not be reconciled with the pipeline it
@@ -385,7 +390,7 @@ letter accompanying this submission.
 
 All of the above is retrospective. We therefore recovered isolate collection dates for the
 catalogue: 79 of 100 alleles have a genuine collection date (43 from GenBank `/collection_date`,
-36 from NCBI Pathogen Detection (46) across 40,774 blaNDM-carrying isolate records),
+36 from NCBI Pathogen Detection (47) across 40,774 blaNDM-carrying isolate records),
 spanning 2007–2026 with no year contributing more than ten alleles. That these are collection
 and not deposit dates is supported by the median difference between collection year and first
 report year being −2, with 74 of 79 ≤ 0.
@@ -423,7 +428,7 @@ unrelated fold and mechanism: we used the Stiffler scan at the strongest ampicil
 109 positions. VIM-2 is, like NDM-1, a class B1 metallo-β-lactamase, so its meropenem readout is
 the direct analogue of the NDM-1 headline condition; we used the Chen scan (5,246 substitutions
 at 266 positions) with the natural-variant catalogue published alongside it
-(40). Wild-type residue identity was verified at every position in all three
+(41). Wild-type residue identity was verified at every position in all three
 enzymes, and each coding sequence was verified to translate exactly to its reference protein.
 
 For VIM-2 the clinical set was restricted to the **VIM-2 clade**. The published catalogue spans
@@ -459,7 +464,7 @@ which makes the odds ratio undefined; we report the proportion rather than an ef
 **A fourth enzyme, partially.** CTX-M-14 is a second class A serine enzyme and would be the
 natural test of whether the class A null generalises. It cannot serve that role: the only
 published CTX-M scans randomise **17 active-site positions**, not the whole protein
-(42, 47). Those positions were selected for being catalytically
+(43, 48). Those positions were selected for being catalytically
 critical, so positional tolerance among them is range-restricted by construction, and only 8 of
 our 53 clinical positions (13 of 64 substitutions) fall inside the scanned set. A correlation
 computed on such a predictor is attenuated toward zero whatever the truth, so a null would be
@@ -521,7 +526,10 @@ feature we tested, it narrows the candidate pool more than measured fitness does
 supports prospective ranking. The distinction from (31) is the sampling frame:
 they quantify enrichment among laboratory-selected adaptive mutations, where multi-nucleotide
 codon substitutions are available by construction; we quantify it among substitutions that
-actually reached patients, where they are not. The practical corollary for
+actually reached patients, where they are not. The filter is in any case already routine in the
+kinase-inhibitor literature, where it decides which scanned resistance mutations are counted as
+clinically plausible (33); what we add is a quantitative ranking in place of a
+yes-or-no admission. The practical corollary for
 surveillance and for assay design is that candidate substitutions should be weighted by codon
 reachability from the specific allele in circulation, not only by conservation or predicted
 stability.
@@ -602,12 +610,12 @@ link.
 
 NDM-1 was taken as the 270-residue precursor (UniProt C7C422; NCBI WP_004201164.1). Structure
 was from PDB 3SPU; solvent accessibility was computed by the Shrake–Rupley algorithm
-(48) and normalised by maximum allowed values (49). Weighted contact
-number, a measure of local packing density known to track evolutionary rate (50),
+(49) and normalised by maximum allowed values (50). Weighted contact
+number, a measure of local packing density known to track evolutionary rate (51),
 and a Cβ–Cβ contact graph at 8 Å were computed from the same structure. Two alignments
-were used: Pfam PF00753 (51, 52), projected onto the reference match columns
+were used: Pfam PF00753 (52, 53), projected onto the reference match columns
 (positions 72–250, 179 columns, Meff/L = 13.6), and the curated B1 alignment published with
-(36) (3,496 sequences, NDM positions 47–268, Meff/L = 6.4).
+(37) (3,496 sequences, NDM positions 47–268, Meff/L = 6.4).
 
 ### Predictors
 
@@ -618,19 +626,19 @@ than individually, an approximation validated against exact single-column maskin
 0.9994 (mean absolute difference 0.094). Mean-field DCA used sequence reweighting at 80%
 identity with pseudocount 0.5. ProteinMPNN (28) was run in conditional and
 unconditional modes for models v_48_002 and v_48_020 on chain B. Substitution-matrix and
-biophysical baselines used BLOSUM62 (53) and Kyte–Doolittle hydropathy
-(54).
+biophysical baselines used BLOSUM62 (54) and Kyte–Doolittle hydropathy
+(55).
 
 ### Fitness data
 
-NDM-1 fitness is from (36), incorporating the published author correction
-(55), which revises two figure panels and not the underlying measurements; the headline condition is meropenem 0.25 µg/mL, with
+NDM-1 fitness is from (37), incorporating the published author correction
+(56), which revises two figure panels and not the underlying measurements; the headline condition is meropenem 0.25 µg/mL, with
 ampicillin 256 µg/mL and cefotaxime 16 µg/mL as secondary readouts. Numbering is 1-indexed on
 the 270-residue precursor and agrees with UniProt at 270 of 271 positions. TEM-1 fitness is from
-(38) (ampicillin 2,500 µg/mL) with (39) for coverage,
-obtained via MaveDB (34, 35); Ambler and sequential numbering
+(39) (ampicillin 2,500 µg/mL) with (40) for coverage,
+obtained via MaveDB (35, 36); Ambler and sequential numbering
 were reconciled explicitly and verified by wild-type residue identity at every position. VIM-2
-fitness is from (40) (meropenem 0.031 µg/mL as headline, with eight further
+fitness is from (41) (meropenem 0.031 µg/mL as headline, with eight further
 readouts), taken from Supplementary file 2A of that work; its natural-variant catalogue
 (Supplementary files 2J and 2K) was filtered to the VIM-2 clade as described in “Replication in TEM-1, VIM-2 and CTX-M”. Positions
 follow the native 266-residue protein — the construct's inserted Gly is labelled separately in
@@ -640,8 +648,8 @@ positions.
 ### Variant catalogues
 
 NDM alleles were taken from the NCBI AMRFinderPlus Reference Gene Catalog
-(13) and cross-checked against BLDB (43) and CARD
-(44). Substitutions were called by alignment to the reference rather than
+(13) and cross-checked against BLDB (44) and CARD
+(45). Substitutions were called by alignment to the reference rather than
 transcribed from allele tables. TEM alleles were obtained the same way; alleles carrying more
 than seven substitutions were excluded as probable misassignments.
 
@@ -674,7 +682,7 @@ average precision.
 ### Prospective evaluation
 
 Isolate collection dates were assembled from GenBank source features and NCBI Pathogen Detection
-(46). Records implying collection before 2006 were rejected as erroneous, anchored on
+(47). Records implying collection before 2006 were rejected as erroneous, anchored on
 the documented index isolate (4); 60 records were rejected and counted. For each
 freeze year the classifier was fitted on substitutions collected by that year and evaluated on
 the remainder, with post-freeze substitutions as positives.
@@ -685,9 +693,9 @@ All analysis code, the derived tables, per-predictor scores and the ranked watch
 available at `https://github.com/AHFE0924/ndm1-accessibility`, archived at Zenodo with a
 permanent DOI on acceptance. Code is released under the MIT licence; derived data tables under
 CC BY 4.0. Third-party data retain their original licences and are not redistributed: the NDM-1
-and VIM-2 scans are from (36) and (40), the TEM-1 scans via MaveDB
-(35), allele catalogues from the NCBI Reference Gene Catalog
-(13), BLDB (43) and CARD (44), and the
+and VIM-2 scans are from (37) and (41), the TEM-1 scans via MaveDB
+(36), allele catalogues from the NCBI Reference Gene Catalog
+(13), BLDB (44) and CARD (45), and the
 structure from PDB 3SPU. Scripts that download them are included, so every table can be
 regenerated from public sources.
 
@@ -756,14 +764,14 @@ before naming someone in an acknowledgement.] No one named here is responsible f
 or conclusions presented, which are the author's own.
 
 The author also thanks the authors of the deep mutational scans used here — in particular
-(36), (40) and (38) — for depositing complete
+(37), (41) and (39) — for depositing complete
 substitution-level data, without which none of this analysis would be possible.
 
 ## Competing interests
 
 The author declares no competing financial interests. A non-financial interest is disclosed in
 “A classifier for clinical emergence, and a leakage control” and in the cover letter: the unrefereed preprint analysed there as an instance of circular
-evaluation (45) is the author's own prior work.
+evaluation (46) is the author's own prior work.
 
 ## Funding
 
@@ -837,48 +845,50 @@ This work received no specific grant from any funding agency.
 
 32. Salverda MLM, De Visser JAGM, Barlow M. 2010. Natural evolution of TEM-1 β-lactamase: experimental reconstruction and clinical relevance. FEMS Microbiol Rev 34:1015–1036. https://doi.org/10.1111/j.1574-6976.2010.00222.x.
 
-33. Fowler DM, Fields S. 2014. Deep mutational scanning: a new style of protein science. Nat Methods 11:801–807. https://doi.org/10.1038/nmeth.3027.
+33. Wang Y, Hao Y, Ranieri M, Abramyan TM, Tsidilkovski L, Hollenberg M, Lopez A, Moore XTR, Sherman F, Deng J, Saribekyan H, Papoian G, Wong K, Shum E, Poirier JT. 2025. Deep mutational scanning reveals EGFR mutations conferring resistance to the 4th-generation EGFR tyrosine kinase inhibitor BLU-945. NPJ Precis Oncol 9:294. https://doi.org/10.1038/s41698-025-01086-2.
 
-34. Esposito D, Weile J, Shendure J, Starita LM, Papenfuss AT, Roth FP, Fowler DM, Rubin AF. 2019. MaveDB: an open-source platform to distribute and interpret data from multiplexed assays of variant effect. Genome Biol 20:223. https://doi.org/10.1186/s13059-019-1845-6.
+34. Fowler DM, Fields S. 2014. Deep mutational scanning: a new style of protein science. Nat Methods 11:801–807. https://doi.org/10.1038/nmeth.3027.
 
-35. Rubin AF, Stone J, Bianchi AH, Capodanno BJ, Da EY, Dias M, Esposito D, Frazer J, Fu Y, Grindstaff SB, Harrington MR, Li I, McEwen AE, Min JK, Moore N, Moscatelli OG, Ong J, Polunina PV, Rollins JE, Rollins NJ, Snyder AE, Tam A, Wakefield MJ, Ye SS, Starita LM, Bryant VL, Marks DS, Fowler DM. 2025. MaveDB 2024: a curated community database with over seven million variant effects from multiplexed functional assays. Genome Biol 26:13. https://doi.org/10.1186/s13059-025-03476-y.
+35. Esposito D, Weile J, Shendure J, Starita LM, Papenfuss AT, Roth FP, Fowler DM, Rubin AF. 2019. MaveDB: an open-source platform to distribute and interpret data from multiplexed assays of variant effect. Genome Biol 20:223. https://doi.org/10.1186/s13059-019-1845-6.
 
-36. Chen JZ, Bisardi M, Lee D, Cotogno S, Zamponi F, Weigt M, Tokuriki N. 2024. Understanding epistatic networks in the B1 β-lactamases through coevolutionary statistical modeling and deep mutational scanning. Nat Commun 15:8441. https://doi.org/10.1038/s41467-024-52614-w.
+36. Rubin AF, Stone J, Bianchi AH, Capodanno BJ, Da EY, Dias M, Esposito D, Frazer J, Fu Y, Grindstaff SB, Harrington MR, Li I, McEwen AE, Min JK, Moore N, Moscatelli OG, Ong J, Polunina PV, Rollins JE, Rollins NJ, Snyder AE, Tam A, Wakefield MJ, Ye SS, Starita LM, Bryant VL, Marks DS, Fowler DM. 2025. MaveDB 2024: a curated community database with over seven million variant effects from multiplexed functional assays. Genome Biol 26:13. https://doi.org/10.1186/s13059-025-03476-y.
 
-37. Mehlhoff JD, Ostermeier M. 2023. Genes vary greatly in their propensity for collateral fitness effects of mutations. Mol Biol Evol 40:msad038. https://doi.org/10.1093/molbev/msad038.
+37. Chen JZ, Bisardi M, Lee D, Cotogno S, Zamponi F, Weigt M, Tokuriki N. 2024. Understanding epistatic networks in the B1 β-lactamases through coevolutionary statistical modeling and deep mutational scanning. Nat Commun 15:8441. https://doi.org/10.1038/s41467-024-52614-w.
 
-38. Stiffler MA, Hekstra DR, Ranganathan R. 2015. Evolvability as a function of purifying selection in TEM-1 β-lactamase. Cell 160:882–892. https://doi.org/10.1016/j.cell.2015.01.035.
+38. Mehlhoff JD, Ostermeier M. 2023. Genes vary greatly in their propensity for collateral fitness effects of mutations. Mol Biol Evol 40:msad038. https://doi.org/10.1093/molbev/msad038.
 
-39. Firnberg E, Labonte JW, Gray JJ, Ostermeier M. 2014. A comprehensive, high-resolution map of a gene's fitness landscape. Mol Biol Evol 31:1581–1592. https://doi.org/10.1093/molbev/msu081.
+39. Stiffler MA, Hekstra DR, Ranganathan R. 2015. Evolvability as a function of purifying selection in TEM-1 β-lactamase. Cell 160:882–892. https://doi.org/10.1016/j.cell.2015.01.035.
 
-40. Chen JZ, Fowler DM, Tokuriki N. 2020. Comprehensive exploration of the translocation, stability and substrate recognition requirements in VIM-2 lactamase. Elife 9:e56707. https://doi.org/10.7554/eLife.56707.
+40. Firnberg E, Labonte JW, Gray JJ, Ostermeier M. 2014. A comprehensive, high-resolution map of a gene's fitness landscape. Mol Biol Evol 31:1581–1592. https://doi.org/10.1093/molbev/msu081.
 
-41. Chen JZ, Fowler DM, Tokuriki N. 2022. Environmental selection and epistasis in an empirical phenotype-environment-fitness landscape. Nat Ecol Evol 6:427–438. https://doi.org/10.1038/s41559-022-01675-5.
+41. Chen JZ, Fowler DM, Tokuriki N. 2020. Comprehensive exploration of the translocation, stability and substrate recognition requirements in VIM-2 lactamase. Elife 9:e56707. https://doi.org/10.7554/eLife.56707.
 
-42. Judge A, Sankaran B, Hu L, Palaniappan M, Birgy A, Prasad BVV, Palzkill T. 2024. Network of epistatic interactions in an enzyme active site revealed by large-scale deep mutational scanning. Proc Natl Acad Sci U S A 121:e2313513121. https://doi.org/10.1073/pnas.2313513121.
+42. Chen JZ, Fowler DM, Tokuriki N. 2022. Environmental selection and epistasis in an empirical phenotype-environment-fitness landscape. Nat Ecol Evol 6:427–438. https://doi.org/10.1038/s41559-022-01675-5.
 
-43. Naas T, Oueslati S, Bonnin RA, Dabos ML, Zavala A, Dortet L, Retailleau P, Iorga BI. 2017. Beta-lactamase database (BLDB) – structure and function. J Enzyme Inhib Med Chem 32:917–919. https://doi.org/10.1080/14756366.2017.1344235.
+43. Judge A, Sankaran B, Hu L, Palaniappan M, Birgy A, Prasad BVV, Palzkill T. 2024. Network of epistatic interactions in an enzyme active site revealed by large-scale deep mutational scanning. Proc Natl Acad Sci U S A 121:e2313513121. https://doi.org/10.1073/pnas.2313513121.
 
-44. Alcock BP, Huynh W, Chalil R, Smith KW, Raphenya AR, Wlodarski MA, Edalatmand A, Petkau A, Syed SA, Tsang KK, Baker SJC, Dave M, McCarthy MC, Mukiri KM, Nasir JA, Golbon B, Imtiaz H, Jiang X, Kaur K, Kwong M, Liang ZC, Niu KC, Shan P, Yang JYJ, Gray KL, Hoad GR, Jia B, Bhando T, Carfrae LA, Farha MA, French S, Gordzevich R, Rachwalski K, Tu MM, Bordeleau E, Dooley D, Griffiths E, Zubyk HL, Brown ED, Maguire F, Beiko RG, Hsiao WWL, Brinkman FSL, Van Domselaar G, McArthur AG. 2023. CARD 2023: expanded curation, support for machine learning, and resistome prediction at the Comprehensive Antibiotic Resistance Database. Nucleic Acids Res 51:D690–D699. https://doi.org/10.1093/nar/gkac920.
+44. Naas T, Oueslati S, Bonnin RA, Dabos ML, Zavala A, Dortet L, Retailleau P, Iorga BI. 2017. Beta-lactamase database (BLDB) – structure and function. J Enzyme Inhib Med Chem 32:917–919. https://doi.org/10.1080/14756366.2017.1344235.
 
-45. Espanto AH. 2026. Predicting New Delhi metallo-beta-lactamase-1 (NDM-1) mutation-tolerant residues via ESM-2 embeddings and graph-based score propagation. Research Square. https://doi.org/10.21203/rs.3.rs-9186498/v1.
+45. Alcock BP, Huynh W, Chalil R, Smith KW, Raphenya AR, Wlodarski MA, Edalatmand A, Petkau A, Syed SA, Tsang KK, Baker SJC, Dave M, McCarthy MC, Mukiri KM, Nasir JA, Golbon B, Imtiaz H, Jiang X, Kaur K, Kwong M, Liang ZC, Niu KC, Shan P, Yang JYJ, Gray KL, Hoad GR, Jia B, Bhando T, Carfrae LA, Farha MA, French S, Gordzevich R, Rachwalski K, Tu MM, Bordeleau E, Dooley D, Griffiths E, Zubyk HL, Brown ED, Maguire F, Beiko RG, Hsiao WWL, Brinkman FSL, Van Domselaar G, McArthur AG. 2023. CARD 2023: expanded curation, support for machine learning, and resistome prediction at the Comprehensive Antibiotic Resistance Database. Nucleic Acids Res 51:D690–D699. https://doi.org/10.1093/nar/gkac920.
 
-46. National Center for Biotechnology Information. n.d.. NCBI Pathogen Detection. National Library of Medicine (US), National Center for Biotechnology Information. https://www.ncbi.nlm.nih.gov/pathogens/.
+46. Espanto AH. 2026. Predicting New Delhi metallo-beta-lactamase-1 (NDM-1) mutation-tolerant residues via ESM-2 embeddings and graph-based score propagation. Research Square. https://doi.org/10.21203/rs.3.rs-9186498/v1.
 
-47. Judge A, Hu L, Sankaran B, Van Riper J, Venkataram Prasad BV, Palzkill T. 2023. Mapping the determinants of catalysis and substrate specificity of the antibiotic resistance enzyme CTX-M β-lactamase. Commun Biol 6:35. https://doi.org/10.1038/s42003-023-04422-z.
+47. National Center for Biotechnology Information. n.d.. NCBI Pathogen Detection. National Library of Medicine (US), National Center for Biotechnology Information. https://www.ncbi.nlm.nih.gov/pathogens/.
 
-48. Shrake A, Rupley JA. 1973. Environment and exposure to solvent of protein atoms. Lysozyme and insulin. J Mol Biol 79:351–371. https://doi.org/10.1016/0022-2836(73)90011-9.
+48. Judge A, Hu L, Sankaran B, Van Riper J, Venkataram Prasad BV, Palzkill T. 2023. Mapping the determinants of catalysis and substrate specificity of the antibiotic resistance enzyme CTX-M β-lactamase. Commun Biol 6:35. https://doi.org/10.1038/s42003-023-04422-z.
 
-49. Tien MZ, Meyer AG, Sydykova DK, Spielman SJ, Wilke CO. 2013. Maximum allowed solvent accessibilites of residues in proteins. PLoS One 8:e80635. https://doi.org/10.1371/journal.pone.0080635.
+49. Shrake A, Rupley JA. 1973. Environment and exposure to solvent of protein atoms. Lysozyme and insulin. J Mol Biol 79:351–371. https://doi.org/10.1016/0022-2836(73)90011-9.
 
-50. Yeh SW, Liu JW, Yu SH, Shih CH, Hwang JK, Echave J. 2014. Site-specific structural constraints on protein sequence evolutionary divergence: local packing density versus solvent exposure. Mol Biol Evol 31:135–139. https://doi.org/10.1093/molbev/mst178.
+50. Tien MZ, Meyer AG, Sydykova DK, Spielman SJ, Wilke CO. 2013. Maximum allowed solvent accessibilites of residues in proteins. PLoS One 8:e80635. https://doi.org/10.1371/journal.pone.0080635.
 
-51. El-Gebali S, Mistry J, Bateman A, Eddy SR, Luciani A, Potter SC, Qureshi M, Richardson LJ, Salazar GA, Smart A, Sonnhammer ELL, Hirsh L, Paladin L, Piovesan D, Tosatto SCE, Finn RD. 2019. The Pfam protein families database in 2019. Nucleic Acids Res 47:D427–D432. https://doi.org/10.1093/nar/gky995.
+51. Yeh SW, Liu JW, Yu SH, Shih CH, Hwang JK, Echave J. 2014. Site-specific structural constraints on protein sequence evolutionary divergence: local packing density versus solvent exposure. Mol Biol Evol 31:135–139. https://doi.org/10.1093/molbev/mst178.
 
-52. Paysan-Lafosse T, Andreeva A, Blum M, Chuguransky SR, Grego T, Pinto BL, Salazar GA, Bileschi ML, Llinares-Lopez F, Meng-Papaxanthos L, Colwell LJ, Grishin NV, Schaeffer RD, Clementel D, Tosatto SCE, Sonnhammer E, Wood V, Bateman A. 2025. The Pfam protein families database: embracing AI/ML. Nucleic Acids Res 53:D523–D534. https://doi.org/10.1093/nar/gkae997.
+52. El-Gebali S, Mistry J, Bateman A, Eddy SR, Luciani A, Potter SC, Qureshi M, Richardson LJ, Salazar GA, Smart A, Sonnhammer ELL, Hirsh L, Paladin L, Piovesan D, Tosatto SCE, Finn RD. 2019. The Pfam protein families database in 2019. Nucleic Acids Res 47:D427–D432. https://doi.org/10.1093/nar/gky995.
 
-53. Henikoff S, Henikoff JG. 1992. Amino acid substitution matrices from protein blocks. Proc Natl Acad Sci U S A 89:10915–10919. https://doi.org/10.1073/pnas.89.22.10915.
+53. Paysan-Lafosse T, Andreeva A, Blum M, Chuguransky SR, Grego T, Pinto BL, Salazar GA, Bileschi ML, Llinares-Lopez F, Meng-Papaxanthos L, Colwell LJ, Grishin NV, Schaeffer RD, Clementel D, Tosatto SCE, Sonnhammer E, Wood V, Bateman A. 2025. The Pfam protein families database: embracing AI/ML. Nucleic Acids Res 53:D523–D534. https://doi.org/10.1093/nar/gkae997.
 
-54. Kyte J, Doolittle RF. 1982. A simple method for displaying the hydropathic character of a protein. J Mol Biol 157:105–132. https://doi.org/10.1016/0022-2836(82)90515-0.
+54. Henikoff S, Henikoff JG. 1992. Amino acid substitution matrices from protein blocks. Proc Natl Acad Sci U S A 89:10915–10919. https://doi.org/10.1073/pnas.89.22.10915.
 
-55. Chen JZ, Bisardi M, Lee D, Cotogno S, Zamponi F, Weigt M, Tokuriki N. 2024. Author correction: Understanding epistatic networks in the B1 β-lactamases through coevolutionary statistical modeling and deep mutational scanning. Nat Commun 15:10276. https://doi.org/10.1038/s41467-024-54714-z.
+55. Kyte J, Doolittle RF. 1982. A simple method for displaying the hydropathic character of a protein. J Mol Biol 157:105–132. https://doi.org/10.1016/0022-2836(82)90515-0.
+
+56. Chen JZ, Bisardi M, Lee D, Cotogno S, Zamponi F, Weigt M, Tokuriki N. 2024. Author correction: Understanding epistatic networks in the B1 β-lactamases through coevolutionary statistical modeling and deep mutational scanning. Nat Commun 15:10276. https://doi.org/10.1038/s41467-024-54714-z.

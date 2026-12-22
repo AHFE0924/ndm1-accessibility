@@ -61,6 +61,7 @@ UNVERIFIED have a field that could not be confirmed and is therefore omitted rat
 | 53 | `elgebali2019pfam` | El-Gebali et al. (2019). The Pfam protein families database in 2019. *Nucleic Acids Research* 47: D427--D432. | 10.1093/nar/gky995 | 30357350 |
 | 54 | `espanto2026ndmesm2` | Espanto (2026). Predicting New Delhi metallo-beta-lactamase-1 (NDM-1) mutation-tolerant residues via ESM-2 embeddings and graph-based score propagation. *Research Square*. | 10.21203/rs.3.rs-9186498/v1 | — |
 
+| 56 | `wang2025blu945` | Wang et al. (2025). Deep mutational scanning reveals EGFR mutations conferring resistance to the 4th-generation EGFR tyrosine kinase inhibitor BLU-945. *npj Precision Oncology* 9: 294. | 10.1038/s41698-025-01086-2 | 40836025 |
 | 55 | `judge2023ctxm` | Judge et al. (2023). Mapping the determinants of catalysis and substrate specificity of the antibiotic resistance enzyme CTX-M β-lactamase. *Communications Biology* 6: 35. | 10.1038/s42003-023-04422-z | 36635385 |
 
 ## Not verified / omitted fields

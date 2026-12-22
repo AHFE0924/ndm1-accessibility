@@ -127,8 +127,13 @@ quantitative work measures *laboratory-selected* adaptive mutations drawn from c
 codon libraries, which by construction contain multi-nucleotide codon substitutions; we measure
 *clinically observed* substitutions, where the mutational supply is natural. Second, we compare
 accessibility directly against measured fitness as a filter on the same substitution space, and
-find it the stronger of the two. Third, we ask whether it supports prospective ranking, which
-to our knowledge has not been tested.
+find it the stronger of the two. Third, we ask whether it supports prospective ranking. The
+filter itself is already applied this way outside this enzyme family: a recent deep mutational
+scan of the EGFR kinase domain restricted its candidate resistance mutations to those reachable
+by a single nucleotide, on the stated grounds that complex codon changes are less likely to
+arise in patients, and one surviving candidate was later observed in two treated patients
+[@wang2025blu945]. What has not been tested, to our knowledge, is whether reachability ranks
+substitutions quantitatively rather than only admitting or excluding them.
 
 We are explicit about what is and is not surprising in the headline number. That 98% of clinical
 substitutions are single-nucleotide accessible is close to what one should expect a priori, since
@@ -519,7 +524,10 @@ feature we tested, it narrows the candidate pool more than measured fitness does
 supports prospective ranking. The distinction from [@firnberg2013code] is the sampling frame:
 they quantify enrichment among laboratory-selected adaptive mutations, where multi-nucleotide
 codon substitutions are available by construction; we quantify it among substitutions that
-actually reached patients, where they are not. The practical corollary for
+actually reached patients, where they are not. The filter is in any case already routine in the
+kinase-inhibitor literature, where it decides which scanned resistance mutations are counted as
+clinically plausible [@wang2025blu945]; what we add is a quantitative ranking in place of a
+yes-or-no admission. The practical corollary for
 surveillance and for assay design is that candidate substitutions should be weighted by codon
 reachability from the specific allele in circulation, not only by conservation or predicted
 stability.
