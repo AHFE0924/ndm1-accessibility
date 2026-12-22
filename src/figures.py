@@ -1,6 +1,7 @@
 """Publication figures. Static light-mode PNGs."""
 import json
 import os
+import struct
 import sys
 
 import matplotlib
@@ -22,6 +23,10 @@ GREY = "#9c9c9c"
 HEADLINE = "0.25_MEM_score"
 FIG = "figs"
 
+# ASM column widths in inches. Every figure must fit COL2 or production
+# rescales it and the axis labels stop being readable.
+COL1, COL2 = 3.4, 6.9
+
 plt.rcParams.update({
     "font.family": ["DejaVu Sans"], "font.size": 9,
     "figure.facecolor": SURFACE, "axes.facecolor": SURFACE,
@@ -29,7 +34,8 @@ plt.rcParams.update({
     "xtick.color": INK2, "ytick.color": INK2, "text.color": INK,
     "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6,
     "axes.axisbelow": True, "axes.spines.top": False, "axes.spines.right": False,
-    "savefig.dpi": 600, "savefig.bbox": "tight", "legend.frameon": False,
+    "savefig.dpi": 600, "legend.frameon": False,
+    "figure.constrained_layout.use": True,
 })
 
 DIVERGING = LinearSegmentedColormap.from_list(
@@ -58,14 +64,14 @@ def fig_benchmark():
     b = pd.read_csv("results/final/benchmark_substitution.csv")
     b = b.sort_values(HEADLINE)
     b["cat"] = b.predictor.map(category)
-    fig, ax = plt.subplots(figsize=(7.4, 0.26 * len(b) + 1.3))
+    fig, ax = plt.subplots(figsize=(COL2, 0.21 * len(b) + 1.1))
     y = np.arange(len(b))
     ax.barh(y, b[HEADLINE], color=[COLOR[c] for c in b.cat], height=0.66)
     err = np.vstack([b[HEADLINE] - b.ci_lo, b.ci_hi - b[HEADLINE]])
     ax.errorbar(b[HEADLINE], y, xerr=np.abs(err), fmt="none",
                 ecolor=INK2, elinewidth=0.9, capsize=2)
     ax.set_yticks(y)
-    ax.set_yticklabels(b.predictor, fontsize=7.5)
+    ax.set_yticklabels(b.predictor, fontsize=6.5)
     for yi, v, lo, hi in zip(y, b[HEADLINE], b.ci_lo, b.ci_hi):
         ax.text(hi + 0.014 if v >= 0 else lo - 0.014, yi, f"{v:.2f}",
                 va="center", ha="left" if v >= 0 else "right",
@@ -89,7 +95,7 @@ def fig_leakage():
         return
     d = pd.read_csv(p)
     known = known_positions_1idx()
-    fig, axes = plt.subplots(1, 2, figsize=(10.4, 3.5),
+    fig, axes = plt.subplots(1, 2, figsize=(COL2, 3.1),
                              gridspec_kw={"width_ratios": [2.3, 1]})
     ax = axes[0]
     col = [RED if pp in known else GREY for pp in d.pos]
@@ -124,9 +130,8 @@ def fig_leakage():
     ax.set_ylim(0, 1.2)
     ax.set_yticks(np.arange(0, 1.01, 0.2))
     ax.set_ylabel("AUC reported by the pipeline")
-    ax.set_title("It scores invented labels just as well", fontsize=10, loc="left")
+    ax.set_title("Invented labels score as well", fontsize=9, loc="left")
     ax.grid(axis="x", visible=False)
-    fig.tight_layout()
     fig.savefig(f"{FIG}/fig2_leakage.png")
     plt.close(fig)
 
@@ -138,8 +143,11 @@ def fig_clinical_full():
     s = json.load(open("results/final/clinical_full_summary.json"))
     fn = {d["stage"]: d for d in s["funnel"]}
 
-    fig, axes = plt.subplots(1, 3, figsize=(13.8, 4.0),
-                             gridspec_kw={"width_ratios": [1.0, 1.25, 1.0]})
+    fig = plt.figure(figsize=(COL2, 6.2))
+    gs = fig.add_gridspec(2, 2, width_ratios=[1.0, 1.12])
+    axes = [fig.add_subplot(gs[0, 0]),   # a, by position
+            fig.add_subplot(gs[:, 1]),   # b, by substitution, spans both rows
+            fig.add_subplot(gs[1, 0])]   # c, the funnel
 
     # (a) position level - weak separation
     ax = axes[0]
@@ -154,7 +162,7 @@ def fig_clinical_full():
                         f"clinically mutated\n(n={tol.is_clinical.sum()})"])
     ax.set_ylabel("position tolerance (mean fitness)")
     ax.set_ylim(tol.tolerance.min() - 0.4, tol.tolerance.max() + 1.5)
-    ax.set_title("a  By position: weak", fontsize=10, loc="left")
+    ax.set_title("a  By position: weak", fontsize=9, loc="left")
     ax.text(0.03, 0.97, f"p = {s['mw_p_pos']:.3f}   AUC = {s['auc_tolerance_pos']:.2f}",
             transform=ax.transAxes, fontsize=8, color=INK2, va="top")
     ax.grid(axis="x", visible=False)
@@ -172,15 +180,19 @@ def fig_clinical_full():
     for lbl in ["M154L", "V88L", "D130G", "A233V"]:
         r = cs[cs["sub"] == lbl]
         if len(r):
-            ax.annotate(lbl, (r.pos_pct.iloc[0], r.sub_pct.iloc[0]),
-                        textcoords="offset points", xytext=(7, -2),
+            x0 = r.pos_pct.iloc[0]
+            right = x0 > 80  # otherwise the label runs past the axes
+            ax.annotate(lbl, (x0, r.sub_pct.iloc[0]),
+                        textcoords="offset points",
+                        xytext=(-7 if right else 7, -2),
+                        ha="right" if right else "left",
                         fontsize=8, color=INK)
     ax.set_xlabel("percentile of the POSITION's tolerance")
     ax.set_ylabel("percentile of the SUBSTITUTION's fitness")
     ax.set_xlim(-2, 102)
     ax.set_ylim(-2, 104)
-    ax.set_title("b  By substitution: the signal the paper missed",
-                 fontsize=10, loc="left")
+    ax.set_title("b  By substitution: the missed signal",
+                 fontsize=9, loc="left")
     ax.text(0.97, 0.04, "marker size = variants carrying it",
             transform=ax.transAxes, fontsize=7.5, color=INK2, ha="right")
 
@@ -204,10 +216,9 @@ def fig_clinical_full():
             ax.text(i, p_ + max(pools) * 0.015, f"{p_:,}\n{note}", ha="center",
                     fontsize=8.5, color=INK, linespacing=1.4)
     ax.set_ylabel("candidate substitutions")
-    ax.set_title("c  Narrowing the pool", fontsize=10, loc="left")
+    ax.set_title("c  Narrowing the pool", fontsize=9, loc="left")
     ax.grid(axis="x", visible=False)
 
-    fig.tight_layout()
     fig.savefig(f"{FIG}/fig3_clinical_premise.png")
     plt.close(fig)
 
@@ -215,7 +226,7 @@ def fig_clinical_full():
 def fig_clinical_old():
     tol = pd.read_csv("results/final/position_tolerance.csv")
     acc = json.load(open("results/final/accessibility_summary.json"))
-    fig, axes = plt.subplots(1, 2, figsize=(10.2, 3.8),
+    fig, axes = plt.subplots(1, 2, figsize=(COL2, 3.5),
                              gridspec_kw={"width_ratios": [1.15, 1]})
     ax = axes[0]
     rng = np.random.default_rng(1)
@@ -260,7 +271,6 @@ def fig_clinical_old():
     ax.set_ylabel("candidate substitutions")
     ax.set_title("Narrowing the candidate pool", fontsize=10, loc="left")
     ax.grid(axis="x", visible=False)
-    fig.tight_layout()
     fig.savefig(f"{FIG}/fig3_clinical_premise.png")
     plt.close(fig)
 
@@ -271,38 +281,47 @@ def fig_landscape():
     for _, r in d.iterrows():
         if r.mut in AAS:
             M[AAS.index(r.mut), int(r.pos) - 1] = r[HEADLINE]
-    fig, ax = plt.subplots(figsize=(13.5, 3.8))
-    im = ax.imshow(M, aspect="auto", cmap=DIVERGING,
-                   norm=TwoSlopeNorm(vcenter=0, vmin=np.nanmin(M),
-                                     vmax=np.nanmax(M)),
-                   interpolation="nearest")
-    ax.set_yticks(range(len(AAS)))
-    ax.set_yticklabels(AAS, fontsize=6.5)
-    ax.set_xticks(np.arange(9, 270, 20))
-    ax.set_xticklabels(np.arange(10, 271, 20), fontsize=7.5)
-    ax.set_xlabel("NDM-1 residue position")
-    ax.set_ylabel("substituted residue")
     cat = pd.read_csv("data/proc/ndm_variant_catalog.csv")
     allsub = sorted({s.strip() for m in cat.mutations.dropna()
                      for s in str(m).split(";")
                      if s.strip() and s.strip()[0].isalpha()
                      and s.strip()[-1].isalpha() and s.strip()[1:-1].isdigit()})
-    for m in allsub:
-        p1, nw = int(m[1:-1]), m[-1]
-        if nw in AAS:
-            ax.add_patch(plt.Rectangle((p1 - 1.5, AAS.index(nw) - 0.5), 1, 1,
-                                       fill=False, edgecolor="#000000", lw=1.3))
-    ax.set_title(f"Measured NDM-1 fitness landscape under meropenem  —  "
-                 f"boxes mark the {len(allsub)} substitutions carried by "
-                 f"clinical NDM variants",
-                 fontsize=10, loc="left", pad=8)
-    ax.grid(False)
-    cb = fig.colorbar(im, ax=ax, pad=0.008, fraction=0.022)
+
+    # 270 positions across one 6.9 in row would give each cell 0.026 in, which
+    # prints as a smear. Two tiers of 135 double the cell width at the cost of
+    # height, and the protein reads left-to-right in both.
+    HALF = 135
+    fig, axes = plt.subplots(2, 1, figsize=(COL2, 5.2))
+    norm = TwoSlopeNorm(vcenter=0, vmin=np.nanmin(M), vmax=np.nanmax(M))
+    for tier, ax in enumerate(axes):
+        lo, hi = tier * HALF, tier * HALF + HALF
+        # extent puts the x axis in 1-indexed residue numbering, so the boxes
+        # below can be placed at the residue number itself.
+        im = ax.imshow(M[:, lo:hi], aspect="auto", cmap=DIVERGING, norm=norm,
+                       interpolation="nearest",
+                       extent=(lo + 0.5, hi + 0.5, len(AAS) - 0.5, -0.5))
+        ax.set_yticks(range(len(AAS)))
+        ax.set_yticklabels(AAS, fontsize=5.5)
+        ticks = np.arange(lo + 10, hi + 1, 20)
+        ax.set_xticks(ticks)
+        ax.set_xticklabels(ticks, fontsize=7)
+        ax.set_ylabel("substituted residue", fontsize=8)
+        ax.grid(False)
+        for m in allsub:
+            p1, nw = int(m[1:-1]), m[-1]
+            if nw in AAS and lo < p1 <= hi:
+                ax.add_patch(plt.Rectangle((p1 - 0.5, AAS.index(nw) - 0.5), 1, 1,
+                                           fill=False, edgecolor="#000000", lw=1.0))
+    axes[1].set_xlabel("NDM-1 residue position")
+    axes[0].set_title("Measured NDM-1 fitness landscape under meropenem  \u2014  boxes mark "
+                      "the %d substitutions\ncarried by clinical NDM variants" % len(allsub),
+                      fontsize=9, loc="left", pad=6)
+    cb = fig.colorbar(im, ax=axes, pad=0.012, fraction=0.030)
     cb.set_label("fitness score", fontsize=8)
+    cb.ax.tick_params(labelsize=7)
     cb.outline.set_visible(False)
     fig.savefig(f"{FIG}/fig4_landscape.png")
     plt.close(fig)
-
 
 def fig_supervised():
     f = "results/final/oof_gradient_boosting.csv"
@@ -364,7 +383,7 @@ def fig_temporal():
     if not os.path.exists(f):
         return
     r = pd.read_csv(f).sort_values("cutoff")
-    fig, axes = plt.subplots(1, 2, figsize=(10.2, 3.9),
+    fig, axes = plt.subplots(1, 2, figsize=(COL2, 3.5),
                              gridspec_kw={"width_ratios": [1.25, 1]})
     ax = axes[0]
     ax.plot(r.cutoff, r.gbm_auc, "-o", color=BLUE, lw=2.2, ms=7,
@@ -398,7 +417,6 @@ def fig_temporal():
     ax.set_title("b  How the split shrinks", fontsize=10, loc="left")
     ax.legend(fontsize=7.5)
     ax.grid(axis="x", visible=False)
-    fig.tight_layout()
     fig.savefig(f"{FIG}/fig7_temporal.png")
     plt.close(fig)
 
@@ -410,7 +428,7 @@ def fig_enzymes():
     g = json.load(open(f))
     order = ["NDM-1", "VIM-2", "TEM-1"]
     cols = {"NDM-1": BLUE, "VIM-2": AQUA, "TEM-1": ORANGE}
-    fig, axes = plt.subplots(1, 2, figsize=(10.2, 4.0),
+    fig, axes = plt.subplots(1, 2, figsize=(COL2, 3.7),
                              gridspec_kw={"width_ratios": [1.15, 1]})
 
     ax = axes[0]
@@ -429,7 +447,7 @@ def fig_enzymes():
     ax.set_xticklabels([f"{e}\n{g[e]['class']}" for e in order], fontsize=8.5)
     ax.set_ylabel("Spearman(position tolerance, BLOSUM62)\namong clinical substitutions")
     ax.set_title("a  Conservatism scales with constraint in the\n    metallo-enzymes only (CTX-M not testable)",
-                 fontsize=10, loc="left")
+                 fontsize=9, loc="left")
     lo, hi = ax.get_ylim()
     ax.set_ylim(lo - 0.07, hi)
     ax.text(0.02, 0.02, "solid = p < 0.05;  bar = median across readouts",
@@ -448,12 +466,11 @@ def fig_enzymes():
     ax.set_xticks(x); ax.set_xticklabels(order, fontsize=8.5)
     ax.set_ylim(0, 118); ax.set_yticks([0, 25, 50, 75, 100])
     ax.set_ylabel("single-nucleotide accessible (%)")
-    ax.set_title("b  Codon accessibility replicates in all four",
-                 fontsize=10, loc="left")
+    ax.set_title("b  Accessibility replicates in all four",
+                 fontsize=9, loc="left")
     ax.legend(fontsize=8, loc="upper center", ncol=2, frameon=False,
               bbox_to_anchor=(0.5, 1.0))
     ax.grid(axis="x", visible=False)
-    fig.tight_layout()
     fig.savefig(f"{FIG}/fig8_enzymes.png")
     plt.close(fig)
 
@@ -467,4 +484,18 @@ if __name__ == "__main__":
             print(f"  ok  {fn.__name__}")
         except Exception as e:
             print(f"  FAIL {fn.__name__}: {type(e).__name__}: {e}")
+    bad = []
+    for f in sorted(os.listdir(FIG)):
+        if not f.endswith(".png"):
+            continue
+        with open(os.path.join(FIG, f), "rb") as fh:
+            w = struct.unpack(">I", fh.read(20)[16:20])[0]
+        inches = w / 600.0
+        flag = "" if inches <= COL2 + 0.02 else "  TOO WIDE for ASM"
+        print("  %-28s %5.2f in%s" % (f, inches, flag))
+        if flag:
+            bad.append((f, inches))
     print("figures in", FIG)
+    if bad:
+        raise SystemExit("%d figure(s) exceed the %.1f in column: %s"
+                         % (len(bad), COL2, ", ".join(n for n, _ in bad)))

@@ -710,8 +710,8 @@ regenerated from public sources.
 **Figure 3.** Position-level versus substitution-level signal, and candidate-pool narrowing
 (`figs/fig3_clinical_premise.png`).
 
-**Figure 4.** The measured meropenem fitness landscape with clinical substitutions marked
-(`figs/fig4_landscape.png`).
+**Figure 4.** The measured meropenem fitness landscape with clinical substitutions marked,
+shown in two tiers of 135 residues (`figs/fig4_landscape.png`).
 
 **Figure 5.** Supervised performance under position-grouped cross-validation
 (`figs/fig5_supervised.png`).
