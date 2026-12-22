@@ -43,13 +43,13 @@ declare -a IDS=() TAGS=() DESCS=() CMDS=()
 step() { IDS+=("$1"); TAGS+=("$2"); DESCS+=("$3"); shift 3; CMDS+=("$*"); }
 
 # ---------------------------------------------------------------- raw rebuild
-step build_ndm_catalog    raw  "NDM allele catalogue (NCBI/BLDB/CARD)"   "$PYTHON src/build_ndm_catalog.py"
-step build_ndm_years      raw  "first-report years per allele"           "$PYTHON src/build_ndm_years.py"
+step build_ndm_catalog    raw  "NDM allele catalogue (NCBI/BLDB/CARD)"   "$PYTHON src/build_ndm_catalog.py data/raw/ndm_catalog data/proc"
+step build_ndm_years      raw  "first-report years per allele"           "$PYTHON src/build_ndm_years.py data/raw/ndm_catalog data/proc"
 step fetch_tem_data       raw  "TEM-1 scans via MaveDB"                  "$PYTHON src/fetch_tem_data.py"
 step build_tem_fitness    raw  "tidy TEM-1 fitness table"                "$PYTHON src/build_tem_fitness.py"
 step build_tem_catalog    raw  "TEM allele catalogue"                    "$PYTHON src/build_tem_catalog.py"
 step validate_tem         raw  "TEM numbering + wild-type checks"        "$PYTHON src/validate_tem.py"
-step mehlhoff_tidy        raw  "Mehlhoff collateral-fitness scan"        "$PYTHON src/mehlhoff_tidy.py"
+step mehlhoff_tidy        raw  "Mehlhoff collateral-fitness scans"       "$PYTHON src/mehlhoff_tidy.py data/raw/mehlhoff Data_S1 data/raw/mehlhoff/ndm1_fitness_long.csv && $PYTHON src/mehlhoff_tidy.py data/raw/mehlhoff Data_S2 data/raw/mehlhoff/cat1_fitness_long.csv && $PYTHON src/mehlhoff_tidy.py data/raw/mehlhoff Data_S3 data/raw/mehlhoff/aadb_fitness_long.csv"
 
 # ------------------------------------------------------------------ predictors
 step common               core "sequence, variants, label-set proof"     "$PYTHON src/common.py"
@@ -82,7 +82,7 @@ step ctxm_replication     core "CTX-M: the two DMS-free tests"           "$PYTHO
 step gradient             core "constraint gradient, all readouts"       "$PYTHON src/gradient_across_enzymes.py"
 
 # ------------------------------------------------------- prospective + figures
-step collection_dates     raw  "isolate collection dates"                "$PYTHON src/build_collection_dates.py"
+step collection_dates     raw  "isolate collection dates"                "$PYTHON src/build_collection_dates.py data/raw data/proc"
 step temporal             core "prospective freeze-and-predict test"     "$PYTHON src/temporal.py"
 step temporal_sens        core "lone-early-date sensitivity test"        "$PYTHON src/temporal_sensitivity.py"
 step figures              core "all eight figures"                       "$PYTHON src/figures.py"

@@ -27,8 +27,9 @@ Derived inputs are in `data/proc/` — variant catalogues, tidied fitness tables
 sequences. These are committed so the numbers can be checked without re-downloading anything.
 
 **`data/raw/` is not in this repository.** It is ~208 MB of third-party data under its own
-licences, which this project does not redistribute. Every script that fetches it is included;
-see [Getting the raw data](#getting-the-raw-data).
+licences, which this project does not redistribute. Two of the nine sources are fetched by
+script; the rest must be downloaded by hand before `--from-raw` will work. See
+[Getting the raw data](#getting-the-raw-data).
 
 ## The circularity control
 
@@ -70,7 +71,7 @@ Everything at once:
 ```bash
 ./run_all.sh                 # analysis + replication + figures, from the committed data/proc
 ./run_all.sh --skip-slow     # the same without the neural models -- about 3 minutes
-./run_all.sh --from-raw      # also re-download and rebuild from public sources
+./run_all.sh --from-raw      # also rebuild data/proc from data/raw (see Getting the raw data)
 ./run_all.sh --list          # show the steps without running anything
 ```
 
@@ -126,17 +127,21 @@ columns; it agrees at Spearman 0.9994.
 
 Nothing here is redistributed. Each source keeps its own licence and terms.
 
-| Source | What | Script |
-|---|---|---|
-| Chen et al. 2024, *Nat Commun* 15:10276 — NDM-1 scan + curated B1 alignment | supplementary workbooks | `src/xlsx2csv.py`, `src/chen_msa.py` |
-| Chen et al. 2020, *eLife* 9:e56707 — VIM-2 scan + natural variants | supplementary files 2A/2J/2K | `src/vim_prep.py` |
-| Stiffler et al. 2015, *Cell* 160:882 and Firnberg et al. 2014 — TEM-1 scans, via MaveDB | fitness tables | `src/fetch_tem_data.py`, `src/build_tem_fitness.py` |
-| NCBI AMRFinderPlus Reference Gene Catalog | allele catalogues (NDM, TEM, CTX-M) | `src/build_ndm_catalog.py`, `src/build_tem_catalog.py`, `src/ctxm_prep.py` |
-| BLDB and CARD | cross-check of allele calls | `src/build_ndm_catalog.py` |
-| NCBI Pathogen Detection | isolate collection dates | `src/build_collection_dates.py` |
-| GenBank / UniProt | coding sequences, reference proteins | `src/build_collection_dates.py`, `src/vim_prep.py` |
-| PDB 3SPU | NDM-1 structure | `src/structure.py` |
-| Pfam PF00753 | alignment | `src/build_msa.py` |
+| Source | What | Download | Script that reads it |
+|---|---|---|---|
+| Chen et al. 2024, *Nat Commun* 15:10276 — NDM-1 scan + curated B1 alignment | supplementary workbooks | by hand | `src/xlsx2csv.py`, `src/chen_msa.py` |
+| Chen et al. 2020, *eLife* 9:e56707 — VIM-2 scan + natural variants | supplementary files 2A/2J/2K | by hand | `src/vim_prep.py` |
+| Stiffler et al. 2015, *Cell* 160:882 and Firnberg et al. 2014 — TEM-1 scans, via MaveDB | fitness tables | **scripted** | `src/fetch_tem_data.py`, `src/build_tem_fitness.py` |
+| NCBI AMRFinderPlus Reference Gene Catalog | allele catalogues (NDM, TEM, CTX-M) | by hand | `src/build_ndm_catalog.py`, `src/build_tem_catalog.py`, `src/ctxm_prep.py` |
+| BLDB and CARD | cross-check of allele calls | by hand | `src/build_ndm_catalog.py` |
+| NCBI Pathogen Detection | isolate collection dates | **scripted** | `src/build_collection_dates.py` |
+| GenBank / UniProt | coding sequences, reference proteins | **scripted** (GenBank), by hand (UniProt) | `src/build_collection_dates.py`, `src/vim_prep.py` |
+| PDB 3SPU | NDM-1 structure | by hand | `src/structure.py` |
+| Pfam PF00753 | alignment | by hand | `src/build_msa.py` |
+
+Only the two rows marked **scripted** are downloaded by the pipeline. The others are
+processed by the script named, but the file itself has to be in `data/raw/` first. The
+scripts say which filename they expect when one is missing.
 
 Substitutions are called by aligning each allele's deposited protein sequence to the reference,
 not transcribed from allele tables, and every coding sequence is verified to translate exactly

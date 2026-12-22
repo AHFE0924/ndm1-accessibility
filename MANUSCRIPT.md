@@ -701,8 +701,11 @@ CC BY 4.0. Third-party data retain their original licences and are not redistrib
 and VIM-2 scans are from [@chen2024epistatic] and [@chen2020vim2], the TEM-1 scans via MaveDB
 [@rubin2025mavedb], allele catalogues from the NCBI Reference Gene Catalog
 [@feldgarden2021amrfinderplus], BLDB [@naas2017bldb] and CARD [@alcock2023card], and the
-structure from PDB 3SPU. Scripts that download them are included, so every table can be
-regenerated from public sources.
+structure from PDB 3SPU. Every derived table in `data/proc/` can be rebuilt from those
+sources with `./run_all.sh --from-raw`, and the repository documents, per source, which
+files are expected and where. Two sources are downloaded by script, the MaveDB TEM-1 scans
+and the NCBI Pathogen Detection and GenBank records; the rest are obtained from the cited
+publications and databases by hand, since their terms do not permit redistribution here.
 
 ---
 
