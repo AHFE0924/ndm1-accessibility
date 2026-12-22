@@ -205,6 +205,25 @@ def main():
     # 2. drop the pointer-style reference section; we emit a real one
     src = src[: src.index("## References")]
 
+    # Stripping the numbering would leave the manuscript's own section
+    # cross-references pointing at nothing, so name the sections instead.
+    XREF = {
+        "1.2": "\u201cMutational accessibility\u201d",
+        "2.3": "\u201cSupervision is not limited by principle, only by labels\u201d",
+        "2.6": "\u201cCodon accessibility dominates\u201d",
+        "2.7": "\u201cA classifier for clinical emergence, and a leakage control\u201d",
+        "2.9": "\u201cReplication in TEM-1, VIM-2 and CTX-M\u201d",
+        "3": "the Discussion",
+    }
+
+    def _xref(m):
+        k = m.group(1)
+        if k not in XREF:
+            raise SystemExit("unmapped section cross-reference: " + k)
+        return XREF[k]
+
+    src = re.sub("\u00a7" + r"(\d+(?:\.\d+)?)", _xref, src)
+
     # 3. ASM does not number sections, and calls Methods "Materials and Methods"
     src = re.sub(r"^## 4\. Methods\s*$", "## MATERIALS AND METHODS", src, flags=re.M)
     src = re.sub(r"^## (\d+)\. (.+)$", lambda m: "## " + m.group(2).upper(), src, flags=re.M)
