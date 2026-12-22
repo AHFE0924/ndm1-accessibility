@@ -4,7 +4,7 @@
 
 **Affiliation.** Independent researcher, Philippines
 
-**Correspondence.** Amir Hezekiah Espanto — [corresponding email]
+**Correspondence.** Amir Hezekiah Espanto — amirhezekiah.espanto@gmail.com
 
 **Running title.** Codon accessibility predicts β-lactamase variants
 

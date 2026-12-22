@@ -4,7 +4,7 @@
 
 **Affiliation.** Independent researcher, Philippines
 
-**Correspondence.** Amir Hezekiah Espanto — [corresponding email]
+**Correspondence.** Amir Hezekiah Espanto — amirhezekiah.espanto@gmail.com
 
 **ORCID.** [optional but recommended — free to register at orcid.org]
 
