@@ -19,11 +19,8 @@ venv/
 logs_*.txt
 nohup.out
 
-# Manuscript and correspondence: not part of the code release.
-MANUSCRIPT.md
-REPORT.md
-COVER_LETTER.md
-PREPRINT_CORRECTION.md
+# Manuscript, report and correspondence are now tracked: they changed substantially
+# on 2026-12-22 and existed only on one machine. The repository is private.
 
 # Cached full texts of third-party copyrighted articles. Never commit these.
 *_paper.json
@@ -44,8 +41,7 @@ run_all_test.out
 # Cached PubMed responses: publisher abstract text, same reason as *_paper.json.
 pm*.json
 
-# Submission package: manuscript and correspondence stay local.
-msystems_submission/
+# Submission package is tracked; it is rebuilt by src/make_msystems.py.
 
 # Kinase study: raw downloads are redundant with their public sources (~30 MB).
 # kinase/src/fetch_data.py and fetch_cds.py rebuild them; derived results are kept.
