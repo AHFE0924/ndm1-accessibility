@@ -1,8 +1,7 @@
 # Codon accessibility and chemical conservatism in clinical β-lactamase variants
 
 Code and derived data for the manuscript *"Clinically observed NDM-1 substitutions are
-codon-accessible and chemically conservative: a prospectively validated model of
-resistance-variant emergence."*
+codon-accessible: a prospectively validated model of resistance-variant emergence."*
 
 Which substitutions in a resistance enzyme will show up in patients next? The usual framing asks
 which *positions* tolerate mutation. Measured against a deep mutational scan of NDM-1 and a

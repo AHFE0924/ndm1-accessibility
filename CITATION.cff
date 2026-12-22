@@ -1,8 +1,7 @@
 cff-version: 1.2.0
 title: >-
-  Clinically observed NDM-1 substitutions are codon-accessible and
-  chemically conservative: a prospectively validated model of
-  resistance-variant emergence
+  Clinically observed NDM-1 substitutions are codon-accessible: a
+  prospectively validated model of resistance-variant emergence
 message: If you use this software or data, please cite it as below.
 type: software
 authors:
