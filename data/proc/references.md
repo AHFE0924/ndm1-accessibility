@@ -98,6 +98,6 @@ fitness, and prospective use — not about the existence of the constraint.
 
 ## Self-citation
 
-`espanto2026ndmesm2` is an unrefereed Research Square preprint sharing an author with this
+`espanto2026ndmesm2` is an unpublished Research Square preprint, rejected by a journal after peer review, sharing an author with this
 work. It requires disclosure to the journal. Its recorded affiliation differs from the one the
 author has described verbally, which should be settled before submission.

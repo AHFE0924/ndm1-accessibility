@@ -374,14 +374,15 @@ component correlates *negatively* (ρ = −0.239). The diagnostic is cheap: subs
 invented "clinical" mutations and re-running the identical pipeline yields AUROC 1.000 ± 0.000
 over 20 draws. A method with genuine signal cannot score a random label set. We recommend this
 control for any variance-across-known-variants approach. **Disclosure.** The instance analysed here is not hypothetical and is not someone else's.
-An unrefereed preprint applying exactly this construction to NDM-1 [@espanto2026ndmesm2] shares
-an author with the present work. We cite it explicitly rather than describing the failure mode
+A preprint applying exactly this construction to NDM-1 [@espanto2026ndmesm2] shares
+an author with the present work; it was also submitted to a journal and rejected after peer
+review. We cite it explicitly rather than describing the failure mode
 in the abstract, because self-correction is defensible and concealment is not. Two points of
 accuracy about it: its reported AUROC of 0.792 could not be reconciled with the pipeline it
 describes, which yields 0.994–0.999 under our reimplementation; and it characterises its method
 as a graph neural network, whereas the implementation performs fixed score propagation over a
-contact graph with no trainable parameters. Both points, and the circularity, are being recorded
-on the preprint record. The overlap is also disclosed in the cover
+contact graph with no trainable parameters. The author has asked the
+preprint platform to withdraw it, citing both points and the circularity. The overlap is also disclosed in the cover
 letter accompanying this submission.
 
 ### 2.8 Prospective validation
@@ -775,8 +776,9 @@ substitution-level data, without which none of this analysis would be possible.
 ## Competing interests
 
 The author declares no competing financial interests. A non-financial interest is disclosed in
-§2.7 and in the cover letter: the unrefereed preprint analysed there as an instance of circular
-evaluation [@espanto2026ndmesm2] is the author's own prior work.
+§2.7 and in the cover letter: the preprint analysed there as an instance of circular
+evaluation [@espanto2026ndmesm2], which a journal rejected after peer review, is the
+author's own prior work.
 
 ## Funding
 
