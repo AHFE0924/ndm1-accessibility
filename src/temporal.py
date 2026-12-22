@@ -76,31 +76,9 @@ def sub_first_year(cat, dates):
     return first
 
 
-def main():
-    dates = load_dates()
-    if dates is None:
-        return
-    cat = pd.read_csv("data/proc/ndm_variant_catalog.csv")
-    first = sub_first_year(cat, dates)
-    print(f"\n{len(first)} substitutions have a real first-collection year")
-    if len(first) < MIN_TRAIN + MIN_TEST:
-        print(f"Too few ({len(first)}) to split. A temporal holdout is NOT "
-              f"viable on this data; reporting nothing rather than a weak "
-              f"number.")
-        json.dump({"viable": False, "n_dated_subs": len(first),
-                   "reason": "too few substitutions with real collection dates"},
-                  open("results/final/temporal.json", "w"), indent=2)
-        return
-
-    yrs = pd.Series(list(first.values()))
-    print("  by year:", dict(sorted(yrs.value_counts().items())))
-
-    d = build()
-    d = d.dropna(subset=[f for f in DEPLOYABLE if f in d.columns])
-    feats = [f for f in DEPLOYABLE if f in d.columns]
-    d["first_year"] = d["sub"].map(first)
-
-    results, best = [], None
+def evaluate(d, feats, yrs, quiet=False):
+    """Walk every viable freeze year. d must already carry first_year."""
+    results = []
     for cut in range(int(yrs.min()) + 1, int(yrs.max())):
         pre = d.first_year.notna() & (d.first_year <= cut)
         post = d.first_year.notna() & (d.first_year > cut)
@@ -145,10 +123,39 @@ def main():
                 row[f"{lab}_auc"] = float(roc_auc_score(s.y, p[sel.values]))
                 row[f"{lab}_n_pos"] = int(s.y.sum())
         results.append(row)
-        print(f"  cutoff {cut}: train+{row['n_train_pos']:3d} "
-              f"test+{row['n_test_pos']:3d}  gbm AP {row['gbm_ap']:.3f} "
-              f"(chance {row['chance_ap']:.4f}, "
-              f"{row['gbm_ap']/row['chance_ap']:.1f}x)  AUC {row['gbm_auc']:.3f}")
+        if not quiet:
+            print(f"  cutoff {cut}: train+{row['n_train_pos']:3d} "
+                  f"test+{row['n_test_pos']:3d}  gbm AP {row['gbm_ap']:.3f} "
+                  f"(chance {row['chance_ap']:.4f}, "
+                  f"{row['gbm_ap']/row['chance_ap']:.1f}x)  AUC {row['gbm_auc']:.3f}")
+    return results
+
+
+def main():
+    dates = load_dates()
+    if dates is None:
+        return
+    cat = pd.read_csv("data/proc/ndm_variant_catalog.csv")
+    first = sub_first_year(cat, dates)
+    print(f"\n{len(first)} substitutions have a real first-collection year")
+    if len(first) < MIN_TRAIN + MIN_TEST:
+        print(f"Too few ({len(first)}) to split. A temporal holdout is NOT "
+              f"viable on this data; reporting nothing rather than a weak "
+              f"number.")
+        json.dump({"viable": False, "n_dated_subs": len(first),
+                   "reason": "too few substitutions with real collection dates"},
+                  open("results/final/temporal.json", "w"), indent=2)
+        return
+
+    yrs = pd.Series(list(first.values()))
+    print("  by year:", dict(sorted(yrs.value_counts().items())))
+
+    d = build()
+    d = d.dropna(subset=[f for f in DEPLOYABLE if f in d.columns])
+    feats = [f for f in DEPLOYABLE if f in d.columns]
+    d["first_year"] = d["sub"].map(first)
+
+    results = evaluate(d, feats, yrs)
 
     if not results:
         print("\nNo cutoff year leaves enough substitutions on both sides. "

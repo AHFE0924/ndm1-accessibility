@@ -585,8 +585,14 @@ resistance itself. The negative set certainly contains viable substitutions that
 been sampled. Collection dates are detection dates: routine whole-genome surveillance scaled up
 only after approximately 2015, so dates for earlier alleles are biased late, and 21 alleles lack
 a usable date, most of them recent — so held-out recall is computed over the datable subset and
-underestimates true recall. Five alleles rest on a single early metadata record and should be
-sensitivity-tested. No experimental validation of the watchlist has been performed.
+underestimates true recall. Five alleles rest on a single early metadata record. Re-running
+the holdout with those records dropped, and again with each replaced by its allele's
+next-earliest isolate, leaves every freeze year's AUROC unchanged to three decimals:
+between them those five alleles control exactly one substitution, P28A on NDM-2, and
+position 28 lies outside the modelled region of 47-268, so no suspect date reaches the
+model. Every other substitution they carry is also carried by a better-dated allele, where
+the earliest-date rule selects the other one. No experimental validation of the watchlist
+has been performed.
 
 ### 3.2 Future work
 

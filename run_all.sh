@@ -84,6 +84,7 @@ step gradient             core "constraint gradient, all readouts"       "$PYTHO
 # ------------------------------------------------------- prospective + figures
 step collection_dates     raw  "isolate collection dates"                "$PYTHON src/build_collection_dates.py"
 step temporal             core "prospective freeze-and-predict test"     "$PYTHON src/temporal.py"
+step temporal_sens        core "lone-early-date sensitivity test"        "$PYTHON src/temporal_sensitivity.py"
 step figures              core "all eight figures"                       "$PYTHON src/figures.py"
 
 selected() {   # $1 = tag

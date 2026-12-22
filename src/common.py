@@ -55,7 +55,7 @@ def known_mutations():
     s = set()
     for muts in NDM_VARIANTS.values():
         s.update(muts)
-    return sorted(s, key=lambda m: int(m[1:-1]))
+    return sorted(s, key=lambda m: (int(m[1:-1]), m))
 
 
 def known_positions_1idx():
