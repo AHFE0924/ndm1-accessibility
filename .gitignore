@@ -49,3 +49,7 @@ kinase/data/raw/
 
 # Independent KRAS replication: raw downloads rebuilt by src/kras_independent.py
 kinase/data/raw/mave_weng/
+
+# The kinase work is a separate, unpublished study and is deliberately not
+# part of this repository. It lives on disk but must not be committed here.
+kinase/
