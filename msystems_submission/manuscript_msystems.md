@@ -767,10 +767,7 @@ the fitness column would need to apply structural judgement at the active site.
 The question addressed here, and the original NDM-1 variant-prediction project from which this
 work grew, began during the author's time at the University of the Philippines Diliman, and the
 author thanks colleagues there for discussions and for access to the computing resources used
-in the early stages of that project. [Add specific names and the department here if any
-individual's contribution should be recognised by name — it is customary to ask permission
-before naming someone in an acknowledgement.] No one named here is responsible for the analysis
-or conclusions presented, which are the author's own.
+in the early stages of that project. The analysis and conclusions presented are the author's own.
 
 The author also thanks the authors of the deep mutational scans used here — in particular
 (37), (41) and (39) — for depositing complete
