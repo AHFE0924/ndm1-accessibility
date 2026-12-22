@@ -149,34 +149,35 @@ def fmt_reference(n, key, f, abbrev):
 
 # ------------------------------------------------------------------- rewriting
 ABSTRACT = """Carbapenem resistance mediated by the New Delhi metallo-beta-lactamase (NDM) is a
-leading antimicrobial-resistance threat, and the family has diversified into more than one
-hundred named alleles since 2009. Which substitutions appear next is usually approached by
-asking which residue positions tolerate mutation. We show this framing is wrong.
+leading antimicrobial-resistance threat, with more than one hundred named alleles since 2009.
+Which substitution appears next is usually approached by asking which positions tolerate
+mutation. That framing is wrong.
 Combining a published deep mutational scan of NDM-1 (5,041 missense substitutions) with a
 curated catalogue of 100 NDM designations, we find that clinically mutated positions are only
 weakly more tolerant than others (AUROC 0.619), whereas the substitutions that occur
-clinically are strongly enriched for high fitness (AUROC 0.718). The two most frequently
-mutated positions, 154 and 88, rank in the bottom 40% for tolerance, yet M154L and V88L rank at
-the 84th and 78th fitness percentile. The resolving factors are chemical conservatism
-(BLOSUM62 -0.21 versus -1.41) and mutational accessibility: 98% of clinical substitutions are
-reachable by a single nucleotide change, against 32% of all possible substitutions. In a
-classifier built only on sequence- and structure-derived features, codon accessibility
-dominates every other predictor by an order of magnitude in permutation importance. We validate
-the model prospectively: using isolate collection dates recovered for 79 alleles, a model frozen
-at a given year ranks substitutions that emerge subsequently at median AUROC 0.780, and 0.765
-when restricted to positions never previously implicated. The principal findings replicate in
-TEM-1, CTX-M-14 and VIM-2. We provide a ranked watchlist of unobserved substitutions; its
-six- to ninefold enrichment over chance makes it a surveillance triage tool, not a forecast."""
+clinically are strongly enriched for high fitness (AUROC 0.718). Positions 154 and 88 rank in
+the bottom 40% for tolerance, yet M154L and V88L reach the 84th and 78th fitness percentile.
+The resolving factor is mutational accessibility: 98% of clinical substitutions are reachable
+by a single nucleotide change, against 32% of all possible substitutions. They are also
+conservative (BLOSUM62 -0.21 versus -1.41), but conditioning on accessibility retains only 35%
+of that gap, so conservatism is largely a consequence of the genetic code.
+In a classifier using only sequence and structure features, codon accessibility dominates
+every other predictor in permutation importance. We validate the model prospectively: using
+isolate collection dates recovered for 79 alleles, a model frozen at a given year ranks
+substitutions that emerge subsequently at median AUROC 0.780, and 0.765 when restricted to
+positions never previously implicated. The principal findings replicate in TEM-1, CTX-M-14 and
+VIM-2. We provide a ranked watchlist of unobserved substitutions; its six- to ninefold
+enrichment over chance makes it a surveillance triage tool, not a forecast."""
 
-IMPORTANCE = """Knowing which antibiotic-resistance mutations will appear before they spread
-would let surveillance programmes watch for them deliberately instead of cataloguing them after
-the fact. Attempts to do this have concentrated on working out which positions in a resistance
-enzyme can tolerate change. We show that this is the wrong question to ask. Across four
-beta-lactamases, the positions that mutate in clinical isolates are barely more tolerant than
-average, while the particular amino-acid changes that occur are strongly non-random: they are
-chemically conservative and, overwhelmingly, reachable by a single DNA base change. What the
-genetic code can reach, rather than what the protein will tolerate, is the dominant constraint.
-A model built on that principle and frozen at a past year successfully ranks the substitutions
+IMPORTANCE = """Knowing which resistance mutations will appear before they spread would let
+surveillance watch for them deliberately instead of cataloguing them afterwards. Attempts to do
+this have concentrated on working out which positions in a resistance enzyme can tolerate
+change. We show that this is the wrong question to ask. Across four beta-lactamases, the
+positions that mutate in clinical isolates are barely more tolerant than average, while the
+particular amino-acid changes that occur are strongly non-random: they are overwhelmingly
+reachable by a single DNA base change, and chemically conservative mostly in consequence. What
+the genetic code can reach, rather than what the protein will tolerate, is the dominant
+constraint. A model built on that principle and frozen at a past year ranks the substitutions
 that emerged afterwards, including at positions with no previous clinical history. The work
 reframes resistance prediction around mutational accessibility and supplies a ranked watchlist
 for genomic surveillance."""
@@ -210,6 +211,7 @@ def main():
     XREF = {
         "1.2": "\u201cMutational accessibility\u201d",
         "2.3": "\u201cSupervision is not limited by principle, only by labels\u201d",
+        "2.5": "\u201cChemical conservatism, and its relationship to constraint\u201d",
         "2.6": "\u201cCodon accessibility dominates\u201d",
         "2.7": "\u201cA classifier for clinical emergence, and a leakage control\u201d",
         "2.9": "\u201cReplication in TEM-1, VIM-2 and CTX-M\u201d",
