@@ -46,3 +46,6 @@ pm*.json
 # Kinase study: raw downloads are redundant with their public sources (~30 MB).
 # kinase/src/fetch_data.py and fetch_cds.py rebuild them; derived results are kept.
 kinase/data/raw/
+
+# Independent KRAS replication: raw downloads rebuilt by src/kras_independent.py
+kinase/data/raw/mave_weng/
